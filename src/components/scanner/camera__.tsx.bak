@@ -1,0 +1,226 @@
+import { Html5Qrcode } from "html5-qrcode";
+import { useState, useEffect, useRef } from 'react';
+import { Scan, X } from 'lucide-react';
+
+interface CameraState {
+  scannedResult: string | null;
+  isScanning: boolean;
+  errorStatus: boolean;
+  errorMessage: string | null;
+}
+
+interface CameraComponentProps {
+  cameraId: string | null;
+  scanCameraState: CameraState;
+  setScanCameraState: React.Dispatch<React.SetStateAction<CameraState>>;
+}
+
+export default function CameraComponent({
+  cameraId,
+  scanCameraState,
+  setScanCameraState,
+}: CameraComponentProps) {
+  const html5QrcodeRef = useRef<Html5Qrcode | null>(null);
+  
+  // ✅ Stabilkan elementId menggunakan useRef (tidak berubah tiap render)
+  const scannerElementIdRef = useRef<string>(
+    `camera-scanner-${Math.random().toString(36).substring(2)}`
+  );
+  const elementCameraId = scannerElementIdRef.current;
+  
+  const [isInitialized, setIsInitialized] = useState<boolean>(false);
+  
+  const handleCameraError = (error: any) => {
+    const errorMessage = typeof error === 'string' 
+      ? error 
+      : (error?.message || "Terjadi kesalahan pada kamera");
+    
+    setScanCameraState(v => ({
+      ...v,
+      errorMessage: errorMessage,
+      errorStatus: true,
+      isScanning: false,
+      scannedResult: null
+    }));
+  };
+
+  const toggleCameraScanning = (overrideValue: boolean | null = null) => {
+    // ✅ Perbaikan: variabel value kini dideklarasikan dengan benar
+    const newValue = overrideValue !== null ? overrideValue : !scanCameraState.isScanning;
+    
+    setScanCameraState(v => ({
+      ...v,
+      isScanning: newValue
+    }));
+  };
+
+  const handleStartScan = async () => {
+    console.log("start scan, cameraId:", cameraId);
+    
+    if (!cameraId) {
+      handleCameraError("ID kamera tidak ditemukan. Harap pilih kamera terlebih dahulu.");
+      return;
+    }
+    
+    if (!html5QrcodeRef.current) {
+      handleCameraError("Scanner belum terinisialisasi. Coba refresh halaman.");
+      return;
+    }
+    
+    // ✅ Toggle: jika sedang scanning, stop dulu
+    if (scanCameraState.isScanning) {
+      await handleStopScan();
+      return;
+    }
+    
+    try {
+      console.log("Memulai kamera...");
+      await html5QrcodeRef.current.start(
+        cameraId,
+        {
+          fps: 10,
+          qrbox: { width: 250, height: 250 }
+        }, 
+        async (decodedText) => {
+          console.log("QR berhasil dipindai:", decodedText);
+          setScanCameraState(v => ({
+            ...v,
+            scannedResult: decodedText,
+            errorStatus: false,
+            errorMessage: null
+          }));
+          
+          try {
+            if (html5QrcodeRef.current?.isScanning) {
+              await html5QrcodeRef.current.stop();
+              console.log("Kamera otomatis dihentikan setelah scan berhasil");
+              
+              setScanCameraState(v => ({
+                ...v,
+                isScanning: false
+              }));
+            }
+          } catch (stopErr) {
+            console.error("Gagal menghentikan kamera setelah scan:", stopErr);
+          }
+        },
+        (errorMessage) => {
+          // Callback saat QR tidak terdeteksi di frame tertentu - diabaikan saja
+        }
+      );
+      
+      toggleCameraScanning(true);
+      setScanCameraState(v => ({...v, errorStatus: false, errorMessage: null}));
+      console.log("Kamera berhasil dimulai");
+    } catch (err: any) {
+      console.error("Gagal memulai kamera:", err);
+      handleCameraError(err);
+    }
+  };
+
+  // ✅ Implementasi handleStopScan yang sebelumnya kosong
+  const handleStopScan = async () => {
+    if (!html5QrcodeRef.current) {
+      handleCameraError("Scanner tidak tersedia");
+      return;
+    }
+    
+    if (!scanCameraState.isScanning) {
+      return;
+    }
+    
+    try {
+      await html5QrcodeRef.current.stop();
+      toggleCameraScanning(false);
+      console.log("Kamera berhasil dihentikan");
+    } catch (err: any) {
+      console.error("Gagal menghentikan kamera:", err);
+      handleCameraError(err);
+    }
+  };
+
+  // Inisialisasi scanner saat komponen mount
+  useEffect(() => {  
+    console.log("Inisialisasi scanner, elementId:", elementCameraId);
+    
+    // ✅ Tunggu DOM element benar-benar tersedia
+    const timer = setTimeout(() => {
+      try {
+        html5QrcodeRef.current = new Html5Qrcode(elementCameraId);
+        setIsInitialized(true);
+        console.log("Html5Qrcode berhasil diinisialisasi");
+      } catch (err) {
+        console.error("Gagal inisialisasi Html5Qrcode:", err);
+        handleCameraError(err);
+      }
+    }, 100);
+    
+    // Cleanup saat unmount
+    return () => {
+      clearTimeout(timer);
+      console.log("Cleanup: unmount komponen kamera");
+      
+      if (html5QrcodeRef.current) {
+        const scanner = html5QrcodeRef.current;
+        
+        if (scanner.isScanning) {
+          scanner.stop()
+            .then(() => {
+              console.log("Scanner dihentikan saat cleanup");
+              scanner.clear();
+              html5QrcodeRef.current = null;
+            })
+            .catch((err) => {
+              console.error("Error stop scanner saat cleanup:", err);
+              try { scanner.clear(); } catch(e) {}
+              html5QrcodeRef.current = null;
+            });
+        } else {
+          scanner.clear();
+          html5QrcodeRef.current = null;
+        }
+      }
+    };
+  }, [elementCameraId]);
+
+  // Stop kamera saat cameraId berganti (multi-device)
+  useEffect(() => {
+    if (html5QrcodeRef.current && scanCameraState.isScanning) {
+      handleStopScan();
+    }
+  }, [cameraId]);
+
+  return (
+    <div className="container-camera flex flex-col items-center justify-center">
+      <div className="camera size-96 border border-black overflow-hidden">
+        <div id={elementCameraId} className="w-full h-full"></div>
+      </div>
+      
+      {scanCameraState.errorStatus && scanCameraState.errorMessage && (
+        <div className="mt-4 p-3 bg-red-100 text-red-700 rounded-lg text-sm max-w-md text-center">
+          {scanCameraState.errorMessage}
+        </div>
+      )}
+      
+      <div className="mt-6 camera-start">
+        <button 
+          onClick={handleStartScan}
+          disabled={!isInitialized || !cameraId}
+          className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed text-white font-semibold py-3 px-8 rounded-lg transition-all shadow-md hover:shadow-lg cursor-pointer"
+        >
+          {scanCameraState.isScanning ? (
+            <>
+              <X size={20} />
+              Stop Scan
+            </>
+          ) : (
+            <>
+              <Scan size={20} />
+              Mulai Scan
+            </>
+          )}
+        </button>
+      </div>
+    </div>
+  );
+}

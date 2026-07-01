@@ -1,0 +1,215 @@
+import { Html5Qrcode } from "html5-qrcode";
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { Scan, QrCode, Square } from 'lucide-react';
+
+interface CameraDevice {
+  id: string;
+  label: string;
+}
+
+export default function CameraScanner() {
+  const idScannerTemplate = "qr-scanner";
+  const html5QrcodeRef = useRef<Html5Qrcode | null>(null);
+  const scannerDivRef = useRef<HTMLDivElement | null>(null);
+  
+  const [cameras, setCameras] = useState<CameraDevice[]>([]);
+  const [selectedCameraId, setSelectedCameraId] = useState<string>('');
+  const [scannedResult, setScannedResult] = useState<string>('');
+  const [isScanning, setIsScanning] = useState<boolean>(false);
+  const [isStarting, setIsStarting] = useState<boolean>(false);
+  const [cameraKey, setCameraKey] = useState<number>(0);
+  const [errorStatus, setErrorStatus] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string>('');
+  
+  useEffect(() => {
+    Html5Qrcode.getCameras()
+      .then((devices) => {
+        if (devices && devices.length > 0) {
+          setCameras(devices);
+          setSelectedCameraId(devices[0].id);
+        } else {
+          setErrorMsg("Tidak ada kamera yang ditemukan pada perangkat ini.");
+          setErrorStatus(true);  
+        }
+      })
+      .catch((err) => {
+        setErrorMsg("Gagal mengakses daftar kamera. Pastikan izin kamera diberikan.");
+        setErrorStatus(true);
+        console.error(err);
+      });
+      
+    return () => {
+      if (html5QrcodeRef.current?.isScanning) {
+        html5QrcodeRef.current.stop()
+          .then(() => html5QrcodeRef.current?.clear())
+          .catch(console.error);
+      }
+    };
+  }, []);
+
+  const startScanner = useCallback(async () => {
+    if (!scannerDivRef.current) {
+      console.error("Scanner div tidak ditemukan di DOM");
+      setErrorMsg("Gagal menginisialisasi kamera.");
+      setErrorStatus(true);
+      setIsStarting(false);
+      return;
+    }
+
+    try {
+      const scannerId = scannerDivRef.current.id;
+      const scanner = new Html5Qrcode(scannerId);
+      html5QrcodeRef.current = scanner;
+      
+      await scanner.start(
+        selectedCameraId,
+        {
+          fps: 10,
+          qrbox: { width: 250, height: 250 }
+        },
+        (decodedText) => {
+          setScannedResult(decodedText);
+          handleStopScan();
+        },
+        () => {}
+      );
+      
+      setIsScanning(true);
+      setIsStarting(false);
+    } catch (err) {
+      setErrorMsg("Gagal menjalankan kamera pilihan.");
+      setErrorStatus(true);
+      setIsScanning(false);
+      setIsStarting(false);
+      console.error(err);
+    }
+  }, [selectedCameraId]);
+
+  useEffect(() => {
+    if (!isStarting) return;
+
+    let attempts = 0;
+    const maxAttempts = 30;
+    
+    const checkDivReady = setInterval(() => {
+      attempts++;
+      
+      if (scannerDivRef.current && document.getElementById(scannerDivRef.current.id)) {
+        clearInterval(checkDivReady);
+        startScanner();
+      } else if (attempts >= maxAttempts) {
+        clearInterval(checkDivReady);
+        console.error("Timeout: Scanner div tidak ditemukan setelah 3 detik");
+        setErrorMsg("Gagal menginisialisasi kamera. Silakan coba lagi.");
+        setErrorStatus(true);
+        setIsStarting(false);
+      }
+    }, 100);
+
+    return () => clearInterval(checkDivReady);
+  }, [isStarting, startScanner]);
+
+  const handleStartScan = async () => {
+    if (isScanning || isStarting) {
+      await handleStopScan();
+      return;
+    }
+    
+    setErrorMsg('');
+    setErrorStatus(false);
+    setScannedResult("");
+    setIsStarting(true);
+    setCameraKey(prev => prev + 1);
+  };
+  
+  const handleStopScan = async () => {
+    if (!html5QrcodeRef.current) {
+      setIsScanning(false);
+      setIsStarting(false);
+      return;
+    }
+    
+    try {
+      if (html5QrcodeRef.current.isScanning) {
+        await html5QrcodeRef.current.stop();
+      }
+      html5QrcodeRef.current.clear(); 
+    } catch (err) {
+      console.error("Gagal mematikan kamera:", err);
+    } finally {
+      html5QrcodeRef.current = null;
+      setIsScanning(false);
+      setIsStarting(false);
+    }
+  };
+
+  const setScannerRef = useCallback((node: HTMLDivElement | null) => {
+    scannerDivRef.current = node;
+  }, []);
+
+  const currentScannerId = `${idScannerTemplate}-${cameraKey}`;
+
+  return (
+    <>
+      <div className="scanner-container flex flex-col items-center justify-center min-h-screen bg-gray-900 text-white p-4">
+        <div className="scanner flex flex-col items-center">
+          <div className="scanner-camera size-96 border-2 border-gray-700 rounded-lg overflow-hidden relative flex items-center justify-center bg-black">
+            
+            {isStarting && (
+              <div className="absolute inset-0 z-20 bg-black flex flex-col items-center justify-center">
+                <div className="w-10 h-10 border-4 border-cyan-400 border-t-transparent rounded-full animate-spin mb-3"></div>
+                <p className="text-xs text-cyan-400 font-mono">MEMULAI KAMERA...</p>
+              </div>
+            )}
+
+            {/* PERBAIKAN: Render div saat isStarting ATAU isScanning */}
+            {(isStarting || isScanning) && (
+              <div 
+                key={cameraKey} 
+                id={currentScannerId} 
+                ref={setScannerRef}
+                className="w-full h-full absolute inset-0"
+              ></div>
+            )}
+
+            {!isScanning && !isStarting && (
+              <div className="text-center text-gray-400 p-4">
+                {scannedResult ? (
+                  <div className="p-4 bg-gray-800 rounded-lg shadow-lg">
+                    <p className="text-xs text-green-400 font-bold mb-1">✓ BERHASIL TERBACA</p>
+                    <p className="text-white font-mono break-all text-sm">{scannedResult}</p>
+                  </div>
+                ) : (
+                  <div className="flex flex-col items-center gap-2">
+                    <QrCode size={48} strokeWidth={1} className="text-gray-600" />
+                    <p className="text-sm">Kamera Siap</p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+        
+        <div className="start-scan mt-8">
+          <button 
+            className="flex items-center justify-center cursor-pointer text-white hover:text-cyan-400 transition-colors disabled:opacity-50" 
+            onClick={handleStartScan}
+            disabled={isStarting}
+          >
+            <div className="icon">
+              <Scan size={64} strokeWidth={1}>
+                {isScanning ? <Square size={16} x={4} y={4} fill='black' /> : <QrCode size={16} x={4} y={4} />}
+              </Scan>
+            </div>
+          </button>
+        </div>
+
+        {errorStatus && (
+          <div className="mt-4 p-3 bg-red-900/50 border border-red-500 text-red-300 rounded text-sm text-center max-w-xs">
+            {errorMsg}
+          </div>
+        )}
+      </div>
+    </>
+  );
+}

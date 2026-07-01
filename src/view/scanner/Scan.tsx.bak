@@ -1,0 +1,113 @@
+import { useState, useEffect } from "react";
+import { Html5Qrcode } from "html5-qrcode";
+import CameraComponent from '@/components/scanner/camera__';
+
+export default function Scan() {
+  const [cameraState, setCameraState] = useState<CameraState>({
+    scannedResult: null,
+    isScanning: false,
+    errorStatus: false,
+    errorMessage: null
+  });
+  
+  const [cameras, setCameras] = useState<CameraDevice[]>([]);
+  const [selectedCameraId, setSelectedCameraId] = useState<string | null>(null);
+  const [cameraLoading, setCameraLoading] = useState<boolean>(true);
+  const [cameraValid, setCameraValid] = useState<boolean>(true);
+  
+  useEffect(() => {
+    
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error("Browser Anda tidak mendukung akses kamera.");
+      }
+      
+      // if (window.location.protocol !== 'https:') {
+      //   throw new Error("Akses kamera memerlukan HTTPS. Harap gunakan koneksi yang aman.");
+      // }
+      
+    } catch (e: any) {
+      setCameraValid(false);
+      setCameraState({
+        scannedResult: null,
+        isScanning: false,
+        errorStatus: true,
+        errorMessage: e
+      });
+      
+      setCameraLoading(false);
+    }
+    
+    if (! cameraValid) {
+      return;
+    }
+    
+    setCameraLoading(true);
+    
+    Html5Qrcode.getCameras()
+      .then((devices) => {
+        if (devices && devices.length > 0) {
+          setCameras(devices);
+          setSelectedCameraId(devices[0].id);
+          console.log("Kamera tersedia:", devices);
+        } else {
+          setCameraState({
+            scannedResult: null,
+            isScanning: false,
+            errorStatus: true,
+            errorMessage: "Tidak ada kamera yang terdeteksi pada perangkat ini."
+          });
+        }
+        setCameraLoading(false);
+      })
+      .catch((err) => {
+        console.error("Gagal mendapatkan daftar kamera:", err);
+        setCameraState({
+          scannedResult: null,
+          isScanning: false,
+          errorStatus: true,
+          errorMessage: "Gagal mengakses kamera. Pastikan izin kamera telah diberikan pada pengaturan browser Anda."
+        });
+        setCameraLoading(false);
+      });
+  }, []);
+  
+  return (
+    <div className="container-scan">
+      {cameraLoading && (
+        <div className="text-center py-4 text-gray-600">Memuat daftar kamera...</div>
+      )}
+      
+      <div className="container-camera">
+        <div className="camera">
+          <CameraComponent 
+            cameraId={selectedCameraId} 
+            scanCameraState={cameraState} 
+            setScanCameraState={setCameraState} 
+          />
+        </div>
+        <div className="camera-action">
+          {cameras.length > 1 && (
+            <select 
+              value={selectedCameraId || ''}
+              onChange={(e) => setSelectedCameraId(e.target.value)}
+              className="mt-4 p-2 border rounded"
+            >
+              {cameras.map(camera => (
+                <option key={camera.id} value={camera.id}>
+                  {camera.label || `Kamera ${camera.id}`}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+      </div>
+      
+      {cameraState.scannedResult && (
+        <div className="mt-4 p-4 bg-green-100 text-green-800 rounded-lg">
+          <strong>Hasil Scan:</strong> {cameraState.scannedResult}
+        </div>
+      )}
+    </div>
+  );
+}

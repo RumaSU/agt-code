@@ -1,0 +1,402 @@
+// import { useState, useEffect } from 'react'
+// import { useParams, useNavigate, Link } from 'react-router'
+// import { motion, AnimatePresence } from 'motion/react'
+import { 
+  ShieldCheck, 
+  Package, 
+  Tag, 
+  Palette, 
+  Ruler, 
+  Phone, 
+  Mail, 
+  MapPin, 
+  Globe,
+  Clock,
+  MessageCircle,
+  ExternalLink,
+  Map,
+  CheckCircle2,
+  ArrowRight
+} from 'lucide-react'
+
+import { motion } from 'motion/react';
+
+import { preloadImage } from '@/utils/image';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
+
+
+
+
+
+const formatPrice = (price: string | number | undefined | null): string => {
+  if (price === undefined || price === null || price === '') return '-';
+  
+  const numPrice = typeof price === 'string' ? parseFloat(price) : price;
+  if (isNaN(numPrice)) return '-';
+  
+  return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(numPrice);
+};
+
+const formatDate = (dateVal: unknown): string => {
+  if (!dateVal || String(dateVal).trim() === '' || String(dateVal) === '-') return 'Tidak tersedia';
+  
+  try {
+    return new Date(String(dateVal)).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+  } catch {
+    return 'Tidak tersedia';
+  }
+};
+
+const formatWebLink = (url: string | null | undefined): string | undefined => {
+  if (!url || url === '-') return undefined;
+  
+  return url.startsWith('http') ? url : `https://${url}`;
+};
+
+interface ProductDetailComponent {
+  code: string;
+  pathImg: string | null;
+  product: ResultDetailProduct;
+}
+
+const ProductDetail = ({
+  code,
+  pathImg,
+  product
+}: ProductDetailComponent) => {
+  
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [imageLoading, setImageLoading] = useState<boolean>(true);
+  
+  
+  useEffect(() => {
+    if (!pathImg || !product?.image) {
+      setImageLoading(false);
+      return;
+    }
+    
+    const currentImageUrl = `${pathImg}${product.image}`;
+    preloadImage(currentImageUrl)
+      .then(v => {
+        setImageUrl(v);
+      })
+      .finally(() => {
+        setImageLoading(false);
+      })
+  }, []);
+  
+  return (
+    <div className="bg-white border border-[#E8D09E]/30 rounded-3xl overflow-hidden shadow-sm">
+      <div className="bg-[#FAF8F5] p-8 flex items-center justify-center border-b border-[#E8D09E]/20 relative min-h-[220px]">
+        
+        {imageLoading && 
+          <div className="size-48 bg-gray-400 animate-pulse rounded-2xl"></div>
+        }
+        
+        {!imageLoading && (
+          <div className="flex items-center justify-center size-48">
+            {imageUrl && (
+              <img 
+                src={imageUrl} 
+                alt={product?.nama || 'Produk'} 
+                className="max-h-48 object-contain drop-shadow-md"
+                onError={(e) => { 
+                  (e.target as HTMLImageElement).style.display = 'none'; 
+                  (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden');
+                }}
+              />
+            )}
+            
+            {!imageUrl && (
+               <div className="w-32 h-32 bg-gradient-to-br from-[#E8D09E] to-[#C5A059] rounded-2xl flex items-center justify-center shadow-lg">
+                <Package className="w-16 h-16 text-white/80" />
+              </div>
+            )}
+          </div>
+        )}
+        
+        <div className="absolute top-4 right-4 bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-sm border border-emerald-200">
+          <ShieldCheck className="w-3.5 h-3.5" />
+          Terverifikasi
+        </div>
+      </div>
+      
+      <div className="p-6 space-y-6">
+        <div className="space-y-2">
+          <h3 className="text-xl md:text-2xl font-bold text-[#1A1A1A] leading-tight">
+            {product?.nama || 'Nama Produk Tidak Tersedia'}
+          </h3>
+        </div>
+            
+        <div className="grid grid-cols-2 gap-x-4 gap-y-5">
+          <div className="flex items-start gap-3">
+            <Ruler className="w-5 h-5 text-gray-400 mt-0.5 shrink-0" />
+            <div>
+              <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">Ukuran</p>
+              <p className="text-sm font-semibold text-[#1A1A1A]">{product?.size || '-'}</p>
+            </div>
+          </div>
+          
+          <div className="flex items-start gap-3">
+            <Palette className="w-5 h-5 text-gray-400 mt-0.5 shrink-0" />
+            <div>
+              <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">Varian / Warna</p>
+              <p className="text-sm font-semibold text-[#1A1A1A]">{product?.color || '-'}</p>
+            </div>
+          </div>
+          
+          <div className="flex items-start gap-3">
+            <Package className="w-5 h-5 text-gray-400 mt-0.5 shrink-0" />
+            <div>
+              <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">Material</p>
+              <p className="text-sm font-semibold text-[#1A1A1A]">{product?.material || '-'}</p>
+            </div>
+          </div>
+          
+          <div className="flex items-start gap-3">
+            <Tag className="w-5 h-5 text-gray-400 mt-0.5 shrink-0" />
+            <div>
+              <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">Harga Resmi</p>
+              <p className="text-sm font-semibold text-[#1A1A1A]">{formatPrice(product?.price)}</p>
+            </div>
+          </div>
+        </div>
+        
+        
+        <div className="bg-amber-50/50 border border-amber-100 rounded-xl p-4 space-y-3">
+          <div className="flex items-center gap-2 mb-1">
+            <Clock className="w-4 h-4 text-amber-600" />
+            <h4 className="text-sm font-bold text-amber-900">Informasi Distribusi & Kadaluarsa</h4>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <p className="text-xs font-bold text-amber-700/70 uppercase tracking-wider">Tanggal Distribusi</p>
+              <p className="text-sm font-semibold text-amber-950">{formatDate(product?.distributedOn)}</p>
+            </div>
+            <div>
+              <p className="text-xs font-bold text-amber-700/70 uppercase tracking-wider">Kadaluarsa (EXP)</p>
+              <p className="text-sm font-semibold text-amber-950">{formatDate(product?.expireDate)}</p>
+            </div>
+          </div>
+        </div>
+          
+        <div className="pt-4 border-t border-gray-100 bg-gray-50/50 -mx-6 px-6 py-5 mt-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <p className="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                Kode Verifikasi Unik
+              </p>
+              <p className="text-lg font-mono font-bold text-[#1A1A1A] tracking-wider break-all">{code}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const BrandDetail = ({
+  brand
+}: {
+  brand: ResultBrandProduct
+}) => {
+  return (
+    <div className="bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-sm">
+      <div className="bg-linear-to-br from-[#FAF8F5] to-white p-6 border-b border-[#E8D09E]/20 flex items-start gap-4">
+        {/* {brand.image ? (
+          <img 
+            src={brand.image} 
+            alt={brand.Name} 
+            className="w-16 h-16 rounded-xl object-cover border border-[#C5A059]/30 shrink-0 bg-white"
+            onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden'); }}
+          />
+        ) : null} */}
+        
+        <div className="w-16 h-16 rounded-xl bg-[#1A1A1A] flex items-center justify-center text-[#E8D09E] font-bold text-2xl border border-[#C5A059]/30 shrink-0">
+          {brand.Name ? brand.Name.charAt(0) : 'B'}
+        </div>
+        
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2 mb-1 flex-wrap">
+            <h3 className="text-xl font-bold text-[#1A1A1A] truncate">{brand.Name || 'Nama Brand'}</h3>
+            {brand.client?.type?.name && (
+              <span className="shrink-0 bg-[#E8D09E]/20 text-[#8C6F3D] text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">
+                {brand.client.type.name}
+              </span>
+            )}
+          </div>
+          <p className="text-sm text-gray-500 line-clamp-2">
+            Produsen resmi dan terdaftar di sistem AuthenticGuards.
+          </p>
+        </div>
+      </div>
+
+      <div className="p-6 space-y-6">
+        <div className="space-y-4">
+          <div>
+            <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Perusahaan / Produsen</p>
+            <p className="text-base font-bold text-[#1A1A1A]">{brand.client?.name || 'Nama Perusahaan'}</p>
+            
+            <p className="text-sm text-gray-600 mt-2 flex items-start gap-1.5 leading-relaxed">
+              <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#8C6F3D]" />
+              {brand.client?.address || brand.addressOfficeOrStore || 'Alamat tidak tersedia'}
+            </p>
+          </div>
+
+          <div className="pt-4 border-t border-gray-100">
+            <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Kontak & Media Resmi</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {(brand.csPhone || brand.client?.phone) && (
+                <a href={`tel:${brand.csPhone || brand.client.phone}`} className="flex items-center gap-3 text-sm text-gray-700 hover:text-[#8C6F3D] hover:bg-[#E8D09E]/10 transition-colors p-3 rounded-xl border border-transparent hover:border-[#E8D09E]/30">
+                  <div className="p-2 bg-gray-100 rounded-lg text-gray-600"><Phone className="w-4 h-4" /></div>
+                  <span className="font-medium truncate">{brand.csPhone || brand.client.phone}</span>
+                </a>
+              )}
+
+              {brand.whatsapp && brand.whatsapp !== '-' && (
+                <a href={`https://wa.me/${brand.whatsapp.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-gray-700 hover:text-emerald-600 hover:bg-emerald-50 transition-colors p-3 rounded-xl border border-transparent hover:border-emerald-200">
+                  <div className="p-2 bg-emerald-100 rounded-lg text-emerald-600"><MessageCircle className="w-4 h-4" /></div>
+                  <span className="font-medium truncate">WhatsApp</span>
+                </a>
+              )}
+
+              {(brand.csEmail || brand.client?.email) && (
+                <a href={`mailto:${brand.csEmail || brand.client.email}`} className="flex items-center gap-3 text-sm text-gray-700 hover:text-[#8C6F3D] hover:bg-[#E8D09E]/10 transition-colors p-3 rounded-xl border border-transparent hover:border-[#E8D09E]/30">
+                  <div className="p-2 bg-gray-100 rounded-lg text-gray-600"><Mail className="w-4 h-4" /></div>
+                  <span className="font-medium truncate">{brand.csEmail || brand.client.email}</span>
+                </a>
+              )}
+
+              {formatWebLink(brand.web || brand.client?.web) && (
+                <a href={formatWebLink(brand.web || brand.client.web)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-gray-700 hover:text-[#8C6F3D] hover:bg-[#E8D09E]/10 transition-colors p-3 rounded-xl border border-transparent hover:border-[#E8D09E]/30">
+                  <div className="p-2 bg-gray-100 rounded-lg text-gray-600"><Globe className="w-4 h-4" /></div>
+                  <span className="font-medium truncate flex items-center gap-1">Website Resmi <ExternalLink className="w-3 h-3" /></span>
+                </a>
+              )}
+            </div>
+          </div>
+              
+          {brand.lat && brand.lon && (
+            <a 
+              href={`https://www.google.com/maps/search/?api=1&query=${brand.lat},${brand.lon}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 flex items-center justify-center gap-2 w-full py-3 bg-[#FAF8F5] border border-[#E8D09E]/30 text-[#8C6F3D] font-semibold rounded-xl hover:bg-[#E8D09E]/20 transition-colors"
+            >
+              <Map className="w-4 h-4" />
+              Lihat Lokasi Kantor di Peta
+            </a>
+          )}
+        </div>
+      </div>
+      
+      <div className="bg-[#1A1A1A] text-white p-4 flex items-center justify-center gap-2 text-xs font-medium">
+        <ShieldCheck className="w-4 h-4 text-[#E8D09E]" />
+        <span>Brand ini adalah mitra resmi terverifikasi AuthenticGuards</span>
+      </div>
+    </div>
+  )
+}
+
+// @ts-ignore
+const ClaimDetail = ({
+  data,
+  geoLocation
+}: {
+  data: ResultDetail,
+  geoLocation: GeolocationPosition
+}) => {
+  
+  const navigate = useNavigate();
+  
+  const navigateClaim = () => {
+    if (!data || !geoLocation) return;
+    
+    console.log(data);
+    
+    navigate('/claim', {
+      state: {
+        code: data.code,
+        coords: {
+          latitude: geoLocation.coords.latitude,
+          longitude: geoLocation.coords.longitude
+        },
+        pin: data.pin !== null && data.pin !== undefined,
+        product: {
+          name: data.product.nama,
+          size: data.product.size,
+          color: data.product.color
+        },
+        brand: {
+          name: data.brand_name,
+          supportPhone: data.brand.csPhone,
+          supportEmail: data.brand.csEmail,
+          website: data.brand.web
+        }
+      }
+    })
+  }
+  
+  return (
+    <>
+      {/* Claim Ownership Section */}
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="bg-gradient-to-br from-[#1A1A1A] to-[#2a2a2a] border border-[#C5A059]/30 rounded-3xl p-6 md:p-8 text-white relative overflow-hidden"
+      >
+        <div className="absolute top-0 right-0 w-40 h-40 bg-[#C5A059]/10 rounded-full blur-3xl pointer-events-none" />
+        
+        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-[#E8D09E] border border-white/10">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              Garansi Resmi Tersedia
+            </div>
+            <h3 className="text-xl md:text-2xl font-bold">Klaim Kepemilikan Produk</h3>
+            <p className="text-gray-300 text-sm leading-relaxed max-w-md">
+              Daftarkan produk ini atas nama Anda untuk mengaktifkan garansi resmi, mendapatkan poin reward, dan memastikan dukungan purna jual dari {data.brand_name || 'Brand Resmi'}.
+            </p>
+          </div>
+          
+          <button 
+            onClick={navigateClaim}
+            className="w-full md:w-auto shrink-0 inline-flex items-center justify-center cursor-pointer gap-2 bg-[#C5A059] text-[#1A1A1A] px-6 py-3.5 rounded-xl font-bold hover:bg-[#E8D09E] transition-all duration-300 shadow-lg hover:shadow-[#C5A059]/20 hover:-translate-y-0.5 active:translate-y-0"
+          >
+            <span>Mulai Proses Klaim</span>
+            <ArrowRight className="w-5 h-5" />
+          </button>
+        </div>
+      </motion.div>
+    </>
+  );
+}
+
+export default function ResultDetailComponent({ 
+  dataDetail,
+  geoLocation
+}: {
+  dataDetail: ResultDetail,
+  geoLocation: GeolocationPosition
+}) {
+  
+  return (
+    <>
+      <ProductDetail 
+        code={dataDetail.code} 
+        pathImg={dataDetail.pathImg}
+        product={dataDetail.product} 
+      />
+      <BrandDetail brand={dataDetail.brand} />
+      
+      <ClaimDetail data={dataDetail} geoLocation={geoLocation} />
+    </>
+  );
+}
+
+
+
+

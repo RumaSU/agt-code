@@ -1,0 +1,66 @@
+#7c6545
+#070807
+#fefefe
+#000000
+#1f1e1c
+
+
+
+#7c6545
+#1f1e1c
+#070807
+#fefefe / #000000
+#2ec4b6
+
+
+
+=======================================================================================
+#141414 sampai #1C1C1C
+#FFFFFF
+
+#8C6F3D
+#C5A059
+#E8D09E
+
+#D1D5DB
+
+
+#Button
+-- primary
+Default State (Gold): #C5A059 (Teks/Ikon: #141414)
+Hover State: #B38F4B (sedikit lebih gelap saat diarahkan)
+Active/Click State: #8C6F3D
+
+-- secondary
+Dark Theme: Border #C5A059 dengan latar belakang transparan (Teks: #E8D09E).
+Light Theme: Latar belakang #1C1C1C (Teks: #FFFFFF). Hover: #2A2A2A.
+
+
+
+#Toast
+BG 						 Text
+#141E19 (Dark Green)	#4ADE80 (Mint Green) 	-- success
+#221314 (Dark Red)		#F87171 (Soft Coral) 	-- Error
+#241B10 (Dark Amber)	#FBBF24 (Amber/Gold)	-- Warning
+#111827 (Deep Gray)	#D1D5DB (Cool Gray)	-- Info
+
+
+
+
+
+#Badge
+Status Verified: Latar belakang #C5A059 dengan opasitas 15% (rgba(197, 160, 89, 0.15)) dan teks #E8D09E.
+Status Unverified: Latar belakang abu-abu gelap dengan teks #D1D5DB.
+
+
+#Cards & Container
+Background Card: #1A1A1A atau #1E1E1E (sedikit lebih terang dari latar belakang utama #141414 untuk memberikan efek kedalaman/tumpukan).
+Divider Line (Garis Pembatas): #2A2A2A (Tipis, agar terlihat subtle).
+
+
+
+
+
+
+
+

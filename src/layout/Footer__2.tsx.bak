@@ -1,0 +1,227 @@
+import { Link } from 'react-router'
+import { ShieldCheck, Mail, MapPin, ArrowUpRight, Globe, Building2, Phone } from 'lucide-react'
+
+export default function MainFooter() {
+  const currentYear = new Date().getFullYear()
+
+  // 🔑 Data kantor - mudah ditambahkan/diubah dari satu tempat
+  // Maksimal 3 kantor yang ditampilkan di footer
+  // District 8 SCBD, Revenue Tower, Jl. Jend. Sudirman kav 52-53 No.Lot 13, RT.5/RW.3, Senayan, Kec. Kby. Baru, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12190
+  // Jl. Tamblong No.46, Kb. Pisang, Kec. Sumur Bandung, Kota Bandung, Jawa Barat 40112
+  const offices = [
+    {
+      id: 'jakarta',
+      type: 'hq' as const, // headquarters / kantor pusat
+      city: 'Jakarta',
+      label: 'Kantor Pusat',
+      address: 'District 8 SCBD, Revenue Tower\nJl. Jend. Sudirman kav 52-53\nJakarta Selatan, 12190',
+      email: 'support@authenticguards.com',
+      phone: '021 39506110'
+    },
+    {
+      id: 'bandung',
+      type: 'branch' as const,
+      city: 'Bandung',
+      label: 'Kantor Cabang',
+      address: 'Jl. Tamblong No.46\nKb. Pisang, Kec. Sumur Bandung\nKota Bandung, 40112',
+      email: 'bandung@authenticguards.com',
+      phone: '022 4204029'
+    },
+    // {
+    //   id: 'surabaya',
+    //   type: 'branch' as const,
+    //   city: 'Surabaya',
+    //   label: 'Kantor Cabang',
+    //   address: 'Jalan Tunjungan Plaza, Lantai 10\nJl. Basuki Rahmat No. 8-12\nSurabaya, 60265',
+    //   email: 'surabaya@authenticguards.com',
+    //   phone: '+62 31 5455 999'
+    // }
+  ]
+
+  return (
+    <footer className="bg-[#1A1A1A] text-gray-400 pt-16 pb-8 border-t border-[#C5A059]/20 mt-auto">
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
+        
+        {/* Top Section */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+          {/* Brand Column - 3 kolom */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-[#E8D09E]/10 rounded-xl border border-[#C5A059]/30">
+                <ShieldCheck className="w-6 h-6 text-[#E8D09E]" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white tracking-tight">AuthenticGuards</h3>
+                <p className="text-xs text-[#C5A059] font-medium tracking-wide">VERIFICATION SYSTEM</p>
+              </div>
+            </div>
+            <p className="text-sm leading-relaxed max-w-xs">
+              Pelopor sistem anti-counterfeit di Asia Pasifik. Melindungi integritas produk dan kepercayaan konsumen melalui teknologi verifikasi real-time yang terenkripsi.
+            </p>
+            <div className="flex items-center gap-2 text-xs text-[#E8D09E] pt-2">
+              <Globe className="w-3.5 h-3.5" />
+              <span>Melayani 5+ Negara di Asia Pasifik</span>
+            </div>
+          </div>
+          
+          {/* Quick Links */}
+          <div className="md:col-span-2 grid grid-cols-4">
+            
+            {/* Navigation */}
+            <div className="">
+              <h4 className="text-white font-bold mb-5 text-sm uppercase tracking-wider">Navigasi</h4>
+              <ul className="space-y-3 text-sm">
+                <li>
+                  <Link to="/" className="hover:text-[#E8D09E] transition-colors flex items-center gap-2 group w-fit">
+                    Beranda 
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/about" className="hover:text-[#E8D09E] transition-colors flex items-center gap-2 group w-fit">
+                    Tentang Kami 
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/contact" className="hover:text-[#E8D09E] transition-colors flex items-center gap-2 group w-fit">
+                    Hubungi Kami 
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/scan" className="hover:text-[#E8D09E] transition-colors flex items-center gap-2 group w-fit">
+                    Mulai Verifikasi 
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200" />
+                  </Link>
+                </li>
+              </ul>
+            </div>
+            
+            {/* Legal & Support */}
+            <div className="">
+              <h4 className="text-white font-bold mb-5 text-sm uppercase tracking-wider">Legal & Dukungan</h4>
+              <ul className="space-y-3 text-sm">
+                <li>
+                  <Link to="/term-condition" className="hover:text-[#E8D09E] transition-colors">
+                    Syarat & Ketentuan
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/privacy-policy" className="hover:text-[#E8D09E] transition-colors">
+                    Kebijakan Privasi
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/help" className="hover:text-[#E8D09E] transition-colors">
+                    Pusat Bantuan
+                  </Link>
+                </li>
+                {/* <li>
+                  <a href="#report" className="hover:text-[#E8D09E] transition-colors">
+                    Laporan Pemalsuan
+                  </a>
+                </li> */}
+              </ul>
+            </div>
+          
+          </div>
+        </div>
+        
+        {/* 🔑 Kantor Kami - 5 kolom (menampung 3 kantor) */}
+        <div className="lg:col-span-5">
+          
+          {/* Top */}
+          <div className="flex items-center justify-between mb-5">
+            {/* Title */}
+            <div className="flex items-center gap-4">
+              <h4 className="text-white font-bold text-sm uppercase tracking-wider">Kantor Kami</h4>
+              <span className="text-[10px] text-gray-500 bg-white/5 px-2 py-1 rounded-full border border-white/10">
+                {offices.length} Lokasi
+              </span>
+            </div>
+            
+            {/* Navigate Contact */}
+            <div className="border-b border-white/5">
+              <Link 
+                to="/contact"
+                className="inline-flex items-center gap-2 text-xs text-[#E8D09E] hover:text-white transition-colors group"
+              >
+                <span>Lihat detail kontak lengkap</span>
+                <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </Link>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {offices.map((office, idx) => (
+              <div 
+                key={office.id}
+                className="group relative bg-white/[0.02] hover:bg-white/[0.05] border border-white/5 hover:border-[#C5A059]/30 rounded-xl p-4 transition-all duration-300"
+              >
+                {/* Badge Tipe Kantor */}
+                <div className="flex items-center gap-2 mb-3">
+                  <div className={`p-1.5 rounded-lg ${
+                    office.type === 'hq' 
+                      ? 'bg-[#E8D09E]/20 text-[#E8D09E]' 
+                      : 'bg-white/5 text-gray-400'
+                  }`}>
+                    <Building2 className="w-3.5 h-3.5" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-white leading-tight">{office.city}</p>
+                    <p className={`text-[10px] leading-tight ${
+                      office.type === 'hq' ? 'text-[#E8D09E]' : 'text-gray-500'
+                    }`}>
+                      {office.label}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Alamat */}
+                <div className="flex items-start gap-2 mb-3">
+                  <MapPin className="w-3.5 h-3.5 text-[#C5A059] shrink-0 mt-0.5" />
+                  <p className="text-xs text-gray-400 leading-relaxed whitespace-pre-line">
+                    {office.address}
+                  </p>
+                </div>
+
+                {/* Kontak */}
+                <div className="space-y-1.5 pt-3 border-t border-white/5">
+                  <a 
+                    href={`mailto:${office.email}`}
+                    className="flex items-center gap-2 text-xs text-gray-400 hover:text-[#E8D09E] transition-colors group/link"
+                  >
+                    <Mail className="w-3 h-3 shrink-0" />
+                    <span className="truncate">{office.email}</span>
+                  </a>
+                  <a 
+                    href={`tel:${office.phone.replace(/\s/g, '')}`}
+                    className="flex items-center gap-2 text-xs text-gray-400 hover:text-[#E8D09E] transition-colors group/link"
+                  >
+                    <Phone className="w-3 h-3 shrink-0" />
+                    <span>{office.phone}</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        
+        {/* Bottom Bar */}
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+          <p className="text-gray-500">
+            © {currentYear} PT. Autentikasi Garda Teknologi. All rights reserved.
+          </p>
+          
+          <div className="flex items-center gap-6">
+            <span className="flex items-center gap-2 text-gray-400 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Sistem Verifikasi Aktif & Aman
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}

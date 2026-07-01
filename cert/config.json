@@ -1,0 +1,18 @@
+{
+  "record": {
+    "hosts": [
+      "localhost",
+      "172.16.0.2",
+      "192.168.1.17",
+      "127.0.0.1",
+      "0.0.0.0",
+      "127.0.0.2",
+      "::1"
+    ],
+    "hash": {
+      "key": "753cc6bc5cca958a32fca927b1a29b445cfcb2b69e6b5d686d02ac999f58bbae",
+      "cert": "0dfadae0d48b36234babcf1928631cb3ad4a5581c14984a5ef74cf1b862e9835"
+    }
+  },
+  "configFilePath": "E:\\List App Server\\agcode-react\\cert\\config.json"
+}

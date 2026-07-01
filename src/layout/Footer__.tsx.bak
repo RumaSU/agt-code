@@ -1,0 +1,135 @@
+import { Link } from 'react-router'
+import { ShieldCheck, Mail, MapPin, ArrowUpRight, Globe } from 'lucide-react'
+
+export default function MainFooter() {
+  // Sembunyikan footer pada halaman scan agar fokus pengguna tidak terpecah
+  // if (location.pathname === '/scan' || location.pathname.includes('/result')) {
+  //   return null
+  // }
+
+  const currentYear = new Date().getFullYear()
+
+  return (
+    <footer className="bg-[#1A1A1A] text-gray-400 pt-16 pb-8 border-t border-[#C5A059]/20 mt-auto">
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
+        
+        {/* Top Section: Grid Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+          
+          {/* Brand Column */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-[#E8D09E]/10 rounded-xl border border-[#C5A059]/30">
+                <ShieldCheck className="w-6 h-6 text-[#E8D09E]" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white tracking-tight">AuthenticGuards</h3>
+                <p className="text-xs text-[#C5A059] font-medium tracking-wide">VERIFICATION SYSTEM</p>
+              </div>
+            </div>
+            <p className="text-sm leading-relaxed max-w-xs">
+              Pelopor sistem anti-counterfeit di Asia Pasifik. Melindungi integritas produk dan kepercayaan konsumen melalui teknologi verifikasi real-time yang terenkripsi.
+            </p>
+            <div className="flex items-center gap-2 text-xs text-[#E8D09E] pt-2">
+              <Globe className="w-3.5 h-3.5" />
+              <span>Melayani 5+ Negara di Asia Pasifik</span>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="text-white font-bold mb-5 text-sm uppercase tracking-wider">Navigasi</h4>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <Link to="/" className="hover:text-[#E8D09E] transition-colors flex items-center gap-2 group w-fit">
+                  Beranda 
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="hover:text-[#E8D09E] transition-colors flex items-center gap-2 group w-fit">
+                  Tentang Kami 
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-[#E8D09E] transition-colors flex items-center gap-2 group w-fit">
+                  Hubungi Kami 
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/scan" className="hover:text-[#E8D09E] transition-colors flex items-center gap-2 group w-fit">
+                  Mulai Verifikasi 
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200" />
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Legal & Support */}
+          <div>
+            <h4 className="text-white font-bold mb-5 text-sm uppercase tracking-wider">Legal & Dukungan</h4>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <Link to="/term-condition" className="hover:text-[#E8D09E] transition-colors">
+                  Syarat & Ketentuan
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy-policy" className="hover:text-[#E8D09E] transition-colors">
+                  Kebijakan Privasi
+                </Link>
+              </li>
+              <li>
+                <Link to="/help" className="hover:text-[#E8D09E] transition-colors">
+                  Pusat Bantuan
+                </Link>
+              </li>
+              <li>
+                <a href="#report" className="hover:text-[#E8D09E] transition-colors">
+                  Laporan Pemalsuan
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div>
+            <h4 className="text-white font-bold mb-5 text-sm uppercase tracking-wider">Kantor Pusat</h4>
+            <ul className="space-y-4 text-sm">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-[#C5A059] shrink-0 mt-0.5" />
+                <span className="leading-relaxed">
+                  Menara Karya, Lantai 12<br/>
+                  Jl. H.R. Rasuna Said, Kav. 5<br/>
+                  Jakarta Selatan, 12950
+                </span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="w-5 h-5 text-[#C5A059] shrink-0" />
+                <a href="mailto:support@authenticguards.com" className="hover:text-[#E8D09E] transition-colors break-all">
+                  support@authenticguards.com
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+          <p className="text-gray-500">
+            © {currentYear} PT. Autentikasi Garda Teknologi. All rights reserved.
+          </p>
+          
+          <div className="flex items-center gap-6">
+            <span className="flex items-center gap-2 text-gray-400 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Sistem Verifikasi Aktif & Aman
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}

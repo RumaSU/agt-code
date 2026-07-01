@@ -1,0 +1,206 @@
+import { Html5Qrcode } from "html5-qrcode";
+import { useState, useEffect, useRef } from 'react';
+import { Scan, QrCode, Square } from 'lucide-react';
+
+
+interface CameraDevice {
+  id: string;
+  label: string;
+}
+
+export default function CameraScanner() {
+  const idScannerTemplate = "qr-scanner";
+  const Html5QrcodeRef = useRef<Html5Qrcode | null>(null);
+  
+  const [cameras, setCameras] = useState<CameraDevice[]>([]);
+  const [cameraKey, setCameraKey] = useState<number>(0);
+  const [idScanner, setIdScanner] = useState<string>(`${idScannerTemplate}-${cameraKey}`);
+  const [selectedCameraId, setSelectedCameraId] = useState<string>('');
+  const [scannedResult, setScannedResult] = useState<string>('');
+  const [isScanning, setIsScanning] = useState<boolean>(false);
+  const [errorStatus, setErrorStatus] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string>('');
+  
+  const handleGetCameras = () => {
+    Html5Qrcode.getCameras()
+      .then((devices) => {
+        if (devices && devices.length > 0) {
+          setCameras(devices);
+          setSelectedCameraId(devices[0].id);
+        } else {
+          setErrorMsg("Tidak ada kamera yang ditemukan pada perangkat ini.");
+          setErrorStatus(true);  
+        }
+        
+        console.log(devices);
+      })
+      .catch((err) => {
+        setErrorMsg("Gagal mengakses daftar kamera. Pastikan izin kamera diberikan.");
+        setErrorStatus(true);
+        console.error(err);
+      });
+  }
+  
+  useEffect(() => {
+    // Html5QrcodeRef.current = new Html5Qrcode(idScanner);
+    handleGetCameras();
+    
+    return () => {
+      if (Html5QrcodeRef.current?.isScanning) {
+        Html5QrcodeRef.current.stop().catch(error => { console.error(error) });
+      }
+    };
+  }, []);
+  
+  
+  const handleStartScan = async () => {
+    // if (!selectedCameraId) return;
+    
+    if (isScanning) {
+      await handleStopScan();
+      return;
+    }
+    
+    // setErrorMsg('');
+    // setErrorStatus(false);
+    // setIsScanning(true);
+    // setScannedResult("");
+    // setCameraKey(prev => prev + 1);
+    
+    // console.log("TESSSSSSSSSSSSSSS start");
+    
+    // setTimeout(async () => {
+    //   try {
+    //     setIdScanner(`${idScannerTemplate}-${cameraKey}`)
+    //     const scanner = new Html5Qrcode(idScanner);
+        
+        
+    //     Html5QrcodeRef.current = scanner;
+        
+    //     console.log(selectedCameraId);
+        
+    //     await Html5QrcodeRef.current.start(
+    //       selectedCameraId,
+    //       {
+    //         fps: 10,
+    //         qrbox: { width: 250, height: 250 }
+    //       },
+    //       (decodedText) => {
+    //         // alert(`QR Code Berhasil Terbaca: ${decodedText}`);
+    //         setScannedResult(decodedText);
+    //         handleStopScan();
+    //         // console.log(result);
+    //       },
+    //       (errorMessage) => {
+    //         // console.log("a")
+    //       }
+    //     );
+    //   } catch (err) {
+    //     console.error("Gagal menyalakan kamera:", err);
+    //     setIsScanning(false);
+    //   }
+    // }, 100);
+    
+    try {
+      setErrorMsg('');
+      setErrorStatus(false);
+      setIsScanning(true);
+      setScannedResult("");
+      
+      await Html5QrcodeRef.current.start(
+        selectedCameraId,
+        {
+          fps: 10,
+          qrbox: { width: 250, height: 250 }
+        },
+        (decodedText) => {
+          // alert(`QR Code Berhasil Terbaca: ${decodedText}`);
+          setScannedResult(decodedText);
+          handleStopScan();
+          // console.log(result);
+        },
+        (errorMessage) => {
+          // console.log("a")
+        }
+      );
+    } catch (err) {
+      setErrorMsg("Gagal menjalankan kamera pilihan.");
+      setErrorStatus(true);
+      setIsScanning(false);
+      console.error(err);
+    }
+  };
+  
+  const handleStopScan = async () => {
+    if (!Html5QrcodeRef.current) return;
+    
+    // try {
+    //   if (Html5QrcodeRef.current.isScanning) {
+    //     await Html5QrcodeRef.current.stop();
+    //   }
+    // } catch (err) {
+    //   console.error("Error saat stop kamera:", err);
+    // } finally {
+    //   Html5QrcodeRef.current = null;
+    //   setIsScanning(false);
+    //   setCameraKey(prev => prev + 1);
+    // }
+    
+    
+    
+    
+    
+    try {
+      await Html5QrcodeRef.current.stop();
+      setIsScanning(false);
+    } catch (err) {
+      console.error("Gagal mematikan kamera:", err);
+    }
+  };
+  
+  return (
+    <>
+      <div className="scanner-container flex flex-col items-center justify-center">
+        <div className="scanner">
+          <div className="scanner-select"></div>
+          <div className="scanner-camera size-96 border border-black">
+            {/* <div id={idScanner}></div> */}
+            {isScanning ? (
+              <div 
+                key={cameraKey} 
+                id={idScanner} 
+                className="w-full h-full"
+              ></div>
+            ) : (
+              <div className="text-center text-gray-400 p-4">
+                {scannedResult ? (
+                  <div className="p-2 bg-gray-800 rounded">
+                    <p className="text-xs text-green-400 font-bold">✓ BERHASIL TERBACA</p>
+                    <p className="text-white font-mono break-all mt-1 text-sm">{scannedResult}</p>
+                  </div>
+                ) : (
+                  <p className="text-sm">Kamera Siap/Bersih</p>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+        
+        <div className="start-scan">
+          <button className="flex items-center justify-center cursor-pointer" onClick={handleStartScan}>
+            <div className="icon">
+              <Scan size={64} strokeWidth={1}>
+                {isScanning ? <Square size={16} x={4} y={4} fill='black' /> : <QrCode size={16} x={4} y={4} /> }
+              </Scan>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div className="select-mode">
+        <div className="clickScan">
+        </div>
+      </div>
+      
+    </>
+  )
+}

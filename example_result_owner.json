@@ -1,0 +1,160 @@
+{
+    "status": "success",
+    "title": "Kode Sudah Diklaim",
+    "message": "Kode ini sudah diklaim oleh pengguna lain.",
+    "data": {
+        "isClaimed": true,
+        "code": "JN-UT8BC",
+        "codeId": 451424682,
+        "claimId": 181,
+        "claimDate": "2026-06-18 20:07:25",
+        "owner": {
+            "_id": "6a33ed8dfbb55321eb08ed82",
+            "id": 181,
+            "user": {
+                "id": 31466,
+                "username": "rijal.eak12",
+                "email": "rijal@gmail.com",
+                "balancePoin": "000000100.00",
+                "name": "Muhammad Rijal",
+                "dateOfBirth": "1999-09-24",
+                "gender": 0,
+                "balanceWallet": "000000000.00",
+                "reveral": null,
+                "language_id": null,
+                "photo": null,
+                "idCard": null,
+                "email_token": "cmlqYWxAZ21haWwuY29t",
+                "verified_email": null,
+                "verified": null,
+                "phoneImei": null,
+                "phone": "081996056595",
+                "lastlog": null,
+                "logcount": null,
+                "created_at": "2026-06-18T10:42:38.000000Z",
+                "updated_at": "2026-06-18T10:42:38.000000Z",
+                "vpass": null,
+                "address": "Jl. Cempaka Putih",
+                "userclient": null,
+                "villages": null,
+                "instagram": null,
+                "referral": null
+            },
+            "code": {
+                "id": 451424682,
+                "agCodePackage_id": 2924,
+                "code": "JN-UT8BC",
+                "pin": 418970,
+                "article": null,
+                "created_at": null,
+                "updated_at": null,
+                "status": "",
+                "package_code": {
+                    "id": 2924,
+                    "agPackageType_id": 13,
+                    "name": "A LA CARTE CREAM POUNDCAKE 30 ML part2 4.950",
+                    "quantity": 4950,
+                    "created_at": "2023-08-11T07:24:29.000000Z",
+                    "updated_at": "2023-08-11T07:24:51.000000Z",
+                    "agpackage_id": 2,
+                    "agpackage_currency_id": 1,
+                    "type": {
+                        "id": 13,
+                        "name": "GOLD",
+                        "quantity": 6000,
+                        "created_at": "2019-07-18T07:42:07.000000Z",
+                        "updated_at": "2019-07-18T07:42:07.000000Z",
+                        "price": 0
+                    },
+                    "price": {
+                        "id": 2,
+                        "name": "GOLD",
+                        "description": "HOLOGRAM",
+                        "country": "Indonesia",
+                        "price": "018000000.00",
+                        "created_at": "2017-08-09T04:40:49.000000Z",
+                        "updated_at": "2019-07-19T05:08:31.000000Z",
+                        "currency_id": 1,
+                        "agpackagetype_id": 13,
+                        "currency": {
+                            "id": 1,
+                            "name": "IDR"
+                        }
+                    }
+                }
+            },
+            "location": {
+                "type": "Point",
+                "coordinates": [
+                    107.6123258691127233532824902795255184173583984375,
+                    -6.91935420259799460751537480973638594150543212890625
+                ]
+            },
+            "time": "2026-06-18 20:07:25",
+            "product": {
+                "id": 959,
+                "image": "0f840be9b8db4d3fbd5ba2ce59211f55",
+                "nama": "A LA CARTE CREAM POUNDCAKE 30MG",
+                "material": "POUNDCAKE",
+                "color": "BLACK",
+                "price": "000120000.00",
+                "size": "30 ML",
+                "expireDate": null,
+                "agClientBrand_id": 239,
+                "distributedOn": "-",
+                "linkshop": "http%3A%2F%2Fjuicenation.co.id%2F",
+                "created_at": "2023-08-02T07:16:13.000000Z",
+                "updated_at": "2023-08-02T07:17:13.000000Z",
+                "deleted_at": null,
+                "image2": "",
+                "image3": "",
+                "brand": {
+                    "id": 239,
+                    "Name": "JUICENATION",
+                    "addressOfficeOrStore": "Juicenation",
+                    "lat": "-6.9415138",
+                    "lon": "107.5899425",
+                    "csPhone": "081222201649",
+                    "csEmail": "juicenationco@gmail.com",
+                    "web": "www.juicenation.co",
+                    "twitter": "-",
+                    "instagram": "juicenationcompany",
+                    "facebook": "-",
+                    "whatsapp": "081222700982",
+                    "line": "-",
+                    "sort_": null,
+                    "created_at": "2019-04-10T04:02:55.000000Z",
+                    "updated_at": "2019-04-10T11:20:34.000000Z",
+                    "image": "image\/brands-555d6702c950ecb729a966504af0a635",
+                    "client": {
+                        "id": 19,
+                        "name": "PT ASIA VAPORINDO BERJAYA",
+                        "address": "Jl. Kh Wahid Hasyim No.316, RT.003\/RW.003, Kopo, Bojongloa Kaler, Kota Bandung, Jawa Barat 40233",
+                        "phone": "081222201649",
+                        "personInCharge": "Dafi Manartamma",
+                        "email": "juicenationco@gmail.com",
+                        "web": "www.juicenation.co",
+                        "clientType_id": 1,
+                        "memberUntil": "2019-03-13 11:12:06",
+                        "created_at": "2019-03-13T04:19:06.000000Z",
+                        "updated_at": "2019-04-26T07:06:25.000000Z",
+                        "type": {
+                            "id": 1,
+                            "name": "Manufacture",
+                            "created_at": "2017-07-18T03:00:27.000000Z",
+                            "updated_at": "2017-07-18T05:51:29.000000Z"
+                        }
+                    }
+                }
+            },
+            "approved": 1,
+            "additional": {
+                "photo": ""
+            },
+            "history": [],
+            "updated_at": "2026-06-18T13:07:25.175000Z",
+            "created_at": "2026-06-18T13:07:25.175000Z",
+            "kta": null
+        }
+    }
+}

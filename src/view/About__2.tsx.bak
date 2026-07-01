@@ -1,0 +1,2670 @@
+import { useState } from 'react'
+import { Link } from 'react-router'
+import { motion, AnimatePresence } from 'motion/react'
+import { 
+  ShieldCheck, 
+  Globe, 
+  Zap, 
+  Users, 
+  ArrowRight, 
+  Target, 
+  Eye, 
+  Lock,
+  Building2,
+  MapPin,
+  Mail,
+  Phone,
+  Clock,
+  Calendar,
+  Award,
+  ExternalLink,
+  AlertCircle,
+  MessageCircle,
+  ChevronDown,
+  ChevronRight,
+  Video,
+  Handshake,
+  Check
+} from 'lucide-react'
+import { OfficesData, getHQOffice } from '@/data/offices'
+
+// TODO: Ganti URL ini dengan gambar tim atau ilustrasi kantor yang sebenarnya
+const placeholderTeamImage = "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800"
+// TODO: Ganti URL ini dengan foto founder/CEO yang sebenarnya
+const placeholderFounderImage = "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=400"
+
+
+const fadeInUp = {
+  initial: { opacity: 0, y: 30 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-50px" },
+  transition: { duration: 0.6, ease: "easeOut" }
+}
+
+const staggerContainer = {
+  initial: {},
+  whileInView: {
+    transition: {
+      staggerChildren: 0.15
+    }
+  }
+}
+
+function HeroSection() {
+  return (
+    <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1A1A1A] via-[#2a2a2a] to-[#1A1A1A] p-8 md:p-16 text-white">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/20 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#8C6F3D]/20 rounded-full blur-[80px] pointer-events-none" />
+      
+      <motion.div 
+        className="relative z-10 max-w-4xl mx-auto text-center space-y-6"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+      >
+        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full">
+          <Globe className="w-4 h-4 text-[#E8D09E]" />
+          <span className="text-sm font-medium text-[#E8D09E]">Tentang Kami</span>
+        </div>
+        
+        <h1 className="text-4xl md:text-6xl font-extrabold leading-tight tracking-tight">
+          Melindungi Integritas <br className="hidden md:block" />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E8D09E] via-[#C5A059] to-[#E8D09E]">
+            Produk Asia Pasifik
+          </span>
+        </h1>
+        
+        <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
+          AuthenticGuards hadir sebagai pelopor sistem anti-counterfeit yang mengintegrasikan keamanan fisik dan digital, memastikan setiap produk yang Anda beli adalah 100% asli dan terdaftar.
+        </p>
+      </motion.div>
+    </section>
+  )
+}
+
+function StatsSection() {
+  // TODO: Sesuaikan angka-angka ini dengan data metrik bisnis yang sebenarnya
+  const stats = [
+    { label: "Produk Terverifikasi", value: "1.5M+", icon: <ShieldCheck className="w-6 h-6" /> },
+    { label: "Brand Partner", value: "500+", icon: <Users className="w-6 h-6" /> },
+    { label: "Tingkat Akurasi", value: "99.9%", icon: <Target className="w-6 h-6" /> },
+    { label: "Negara Jangkauan", value: "5+", icon: <Globe className="w-6 h-6" /> },
+  ]
+
+  return (
+    <section className="py-12 md:py-16">
+      <motion.div 
+        className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8"
+        variants={staggerContainer}
+        initial="initial"
+        whileInView="whileInView"
+        viewport={{ once: true }}
+      >
+        {stats.map((stat, idx) => (
+          <motion.div 
+            key={idx}
+            variants={fadeInUp}
+            className="bg-white border border-[#E8D09E]/30 rounded-2xl p-6 text-center shadow-sm hover:shadow-md hover:border-[#C5A059]/50 transition-all duration-300 group"
+          >
+            <div className="inline-flex p-3 bg-[#E8D09E]/10 text-[#8C6F3D] rounded-xl mb-4 group-hover:scale-110 transition-transform duration-300">
+              {stat.icon}
+            </div>
+            <h3 className="text-3xl md:text-4xl font-bold text-[#1A1A1A] mb-1">{stat.value}</h3>
+            <p className="text-sm text-gray-500 font-medium">{stat.label}</p>
+          </motion.div>
+        ))}
+      </motion.div>
+    </section>
+  )
+}
+
+function StorySection() {
+  return (
+    <section className="py-12 md:py-20">
+      <motion.div 
+        className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center"
+        variants={fadeInUp}
+        initial="initial"
+        whileInView="whileInView"
+        viewport={{ once: true }}
+      >
+        <div className="space-y-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#1A1A1A] tracking-tight">
+            Cerita di Balik <br />
+            <span className="text-[#8C6F3D]">AuthenticGuards</span>
+          </h2>
+          <div className="space-y-4 text-gray-600 leading-relaxed text-lg">
+            <p>
+              Bermula dari keprihatinan terhadap maraknya peredaran produk palsu di pasar Asia Pasifik yang merugikan konsumen dan merusak reputasi brand lokal, kami mendirikan AuthenticGuards pada tahun 2024.
+            </p>
+            <p>
+              Kami percaya bahwa kepercayaan adalah mata uang paling berharga dalam perdagangan. Oleh karena itu, kami mengembangkan solusi verifikasi dua lapis (QR Code + Scratch PIN) yang tidak hanya mudah digunakan oleh konsumen biasa, tetapi juga hampir mustahil untuk dipalsukan oleh pihak yang tidak bertanggung jawab.
+            </p>
+          </div>
+          
+          <div className="flex flex-wrap gap-4 pt-4">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#1A1A1A]">
+              <div className="w-2 h-2 rounded-full bg-emerald-500" />
+              Terenkripsi End-to-End
+            </div>
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#1A1A1A]">
+              <div className="w-2 h-2 rounded-full bg-[#8C6F3D]" />
+              Database Real-time
+            </div>
+          </div>
+        </div>
+
+        <div className="relative">
+          {/* TODO: Ganti src di bawah ini dengan foto kantor, tim sedang bekerja, atau ilustrasi custom yang relevan */}
+          <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-[#C5A059]/10 border border-[#E8D09E]/30 aspect-4/3">
+            <img 
+              src={placeholderTeamImage} 
+              alt="Tim AuthenticGuards" 
+              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/60 to-transparent" />
+            <div className="absolute bottom-6 left-6 text-white">
+              <p className="font-bold text-lg">Kantor Pusat {getHQOffice().city}</p>
+              <p className="text-sm text-gray-200">{getHQOffice().address}</p>
+            </div>
+          </div>
+          
+          {/* Decorative element */}
+          <div className="absolute -z-10 -bottom-6 -right-6 w-full h-full border-2 border-[#C5A059]/30 rounded-3xl" />
+        </div>
+      </motion.div>
+    </section>
+  )
+}
+
+// ============================================================================
+// OFFICES SECTION - Konsisten dengan MainFooter & ContactPage
+// ============================================================================
+// function OfficesSection() {
+//   return (
+//     <section className="py-16 md:py-20">
+//       <motion.div
+//         variants={fadeInUp}
+//         initial="initial"
+//         whileInView="whileInView"
+//         viewport={{ once: true }}
+//         className="space-y-8"
+//       >
+//         {/* Section Header */}
+//         <div className="text-center max-w-3xl mx-auto space-y-4">
+//           <div className="inline-flex items-center gap-2 bg-[#E8D09E]/20 text-[#8C6F3D] px-4 py-2 rounded-full">
+//             <Building2 className="w-4 h-4" />
+//             <span className="text-sm font-bold">Lokasi Kami</span>
+//           </div>
+//           <h2 className="text-3xl md:text-4xl font-bold text-[#1A1A1A] tracking-tight">
+//             Kantor Kami di Indonesia
+//           </h2>
+//           <p className="text-gray-600 text-lg leading-relaxed">
+//             Kunjungi kantor kami atau hubungi langsung untuk konsultasi tatap muka. Kami siap melayani Anda di dua kota besar Indonesia.
+//           </p>
+//         </div>
+
+//         {/* Office Cards */}
+//         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+//           {OfficesData.map((office) => (
+//             <motion.div
+//               key={office.id}
+//               variants={fadeInUp}
+//               className="group relative bg-white border border-[#E8D09E]/30 rounded-3xl p-6 shadow-sm hover:shadow-xl hover:border-[#C5A059]/40 transition-all duration-300 overflow-hidden"
+//             >
+//               {/* Decorative gradient */}
+//               <div className={`absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl pointer-events-none ${
+//                 office.type === 'hq' ? 'bg-[#E8D09E]/20' : 'bg-gray-100'
+//               }`} />
+
+//               <div className="relative z-10 space-y-5">
+//                 {/* Header with Badge */}
+//                 <div className="flex items-start gap-4">
+//                   <div className={`p-3 rounded-xl shrink-0 ${
+//                     office.type === 'hq' 
+//                       ? 'bg-gradient-to-br from-[#E8D09E] to-[#C5A059] text-white shadow-md' 
+//                       : 'bg-gray-100 text-gray-600'
+//                   }`}>
+//                     <Building2 className="w-6 h-6" />
+//                   </div>
+                  
+//                   <div className="flex-1 min-w-0">
+//                     <div className="flex items-center gap-2 flex-wrap mb-1">
+//                       <h3 className="text-xl font-bold text-[#1A1A1A]">{office.city}</h3>
+//                       <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+//                         office.type === 'hq' 
+//                           ? 'bg-[#E8D09E]/30 text-[#8C6F3D]' 
+//                           : 'bg-gray-100 text-gray-500'
+//                       }`}>
+//                         {office.label}
+//                       </span>
+//                     </div>
+//                     <p className="text-xs text-gray-500">
+//                       {office.type === 'hq' 
+//                         ? 'Pusat operasi dan manajemen AuthenticGuards Indonesia' 
+//                         : 'Kantor cabang untuk wilayah Jawa Barat'}
+//                     </p>
+//                   </div>
+//                 </div>
+
+//                 {/* Address */}
+//                 <div className="flex items-start gap-3 p-4 bg-[#FAF8F5] rounded-xl border border-[#E8D09E]/20">
+//                   <MapPin className="w-5 h-5 text-[#C5A059] shrink-0 mt-0.5" />
+//                   <div className="flex-1 min-w-0">
+//                     <p className="text-xs font-bold text-[#8C6F3D] uppercase tracking-wider mb-1">Alamat</p>
+//                     <p className="text-sm text-[#1A1A1A] leading-relaxed whitespace-pre-line">
+//                       {office.address}
+//                     </p>
+//                   </div>
+//                 </div>
+
+//                 {/* Contact Info */}
+//                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+//                   {/* Email */}
+//                   <a 
+//                     href={`mailto:${office.email}`}
+//                     className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:border-[#C5A059]/40 hover:bg-[#FAF8F5] transition-all group/link"
+//                   >
+//                     <div className="p-2 bg-blue-50 text-blue-600 rounded-lg shrink-0">
+//                       <Mail className="w-4 h-4" />
+//                     </div>
+//                     <div className="flex-1 min-w-0">
+//                       <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Email</p>
+//                       <p className="text-sm font-semibold text-[#1A1A1A] truncate group-hover/link:text-[#8C6F3D] transition-colors">
+//                         {office.email}
+//                       </p>
+//                     </div>
+//                   </a>
+
+//                   {/* Phone */}
+//                   <a 
+//                     href={`tel:${office.phone.replace(/\s/g, '')}`}
+//                     className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:border-[#C5A059]/40 hover:bg-[#FAF8F5] transition-all group/link"
+//                   >
+//                     <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg shrink-0">
+//                       <Phone className="w-4 h-4" />
+//                     </div>
+//                     <div className="flex-1 min-w-0">
+//                       <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Telepon</p>
+//                       <p className="text-sm font-semibold text-[#1A1A1A] group-hover/link:text-[#8C6F3D] transition-colors">
+//                         {office.phone}
+//                       </p>
+//                     </div>
+//                   </a>
+//                 </div>
+//               </div>
+//             </motion.div>
+//           ))}
+//         </div>
+
+//         {/* CTA to Contact Page */}
+//         <div className="text-center pt-4">
+//           <Link 
+//             to="/contact"
+//             className="inline-flex items-center gap-2 text-[#8C6F3D] font-bold hover:text-[#6b5530] transition-colors group"
+//           >
+//             <span>Lihat detail kontak lengkap & jam operasional</span>
+//             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+//           </Link>
+//         </div>
+//       </motion.div>
+//     </section>
+//   )
+// }
+
+// ============================================================================
+// OFFICES SECTION - Versi Minimalis (Tanpa Card)
+// Menghindari repetisi visual dengan Footer & Contact page
+// ============================================================================
+// function OfficesSection() {
+//   return (
+//     <section className="py-16 md:py-20">
+//       <motion.div
+//         variants={fadeInUp}
+//         initial="initial"
+//         whileInView="whileInView"
+//         viewport={{ once: true }}
+//         className="space-y-10"
+//       >
+//         {/* Section Header */}
+//         <div className="max-w-3xl">
+//           <div className="inline-flex items-center gap-2 bg-[#E8D09E]/20 text-[#8C6F3D] px-4 py-2 rounded-full mb-4">
+//             <Building2 className="w-4 h-4" />
+//             <span className="text-sm font-bold">Kantor Kami</span>
+//           </div>
+//           <h2 className="text-3xl md:text-4xl font-bold text-[#1A1A1A] tracking-tight mb-3">
+//             Hadir di Kota Besar Indonesia
+//           </h2>
+//           <p className="text-gray-600 text-lg leading-relaxed">
+//             Tim kami tersebar di dua lokasi strategis untuk melayani Anda dengan lebih cepat dan efisien.
+//           </p>
+//         </div>
+
+//         {/* Office List - Clean & Minimal */}
+//         <div className="divide-y divide-gray-200 border-t border-b border-gray-200">
+//           {OfficesData.map((office, idx) => (
+//             <motion.div
+//               key={office.id}
+//               variants={fadeInUp}
+//               className="group py-8 first:pt-0 last:pb-0"
+//             >
+//               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+                
+//                 {/* Left: City & Badge */}
+//                 <div className="md:col-span-3">
+//                   <div className="flex items-center gap-3 mb-2">
+//                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+//                       office.type === 'hq'
+//                         ? 'bg-gradient-to-br from-[#E8D09E] to-[#C5A059] text-white shadow-sm'
+//                         : 'bg-gray-100 text-gray-600'
+//                     }`}>
+//                       <Building2 className="w-5 h-5" />
+//                     </div>
+//                     <div>
+//                       <h3 className="text-xl font-bold text-[#1A1A1A] leading-tight">
+//                         {office.city}
+//                       </h3>
+//                       <p className={`text-xs font-semibold uppercase tracking-wider ${
+//                         office.type === 'hq' ? 'text-[#8C6F3D]' : 'text-gray-500'
+//                       }`}>
+//                         {office.label}
+//                       </p>
+//                     </div>
+//                   </div>
+//                 </div>
+
+//                 {/* Middle: Address */}
+//                 <div className="md:col-span-5">
+//                   <div className="flex items-start gap-3">
+//                     <MapPin className="w-4 h-4 text-[#C5A059] shrink-0 mt-1" />
+//                     <div>
+//                       <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1.5">Alamat</p>
+//                       <p className="text-sm text-[#1A1A1A] leading-relaxed whitespace-pre-line">
+//                         {office.address}
+//                       </p>
+//                     </div>
+//                   </div>
+//                 </div>
+
+//                 {/* Right: Contact */}
+//                 <div className="md:col-span-4">
+//                   <div className="flex flex-col gap-2.5">
+//                     <a 
+//                       href={`tel:${office.phone.replace(/\s/g, '')}`}
+//                       className="flex items-center gap-2.5 text-sm text-gray-600 hover:text-[#8C6F3D] transition-colors group/link"
+//                     >
+//                       <div className="p-1.5 bg-gray-100 rounded-lg group-hover/link:bg-[#E8D09E]/20 transition-colors">
+//                         <Phone className="w-3.5 h-3.5" />
+//                       </div>
+//                       <span className="font-medium">{office.phone}</span>
+//                     </a>
+                    
+//                     <a 
+//                       href={`mailto:${office.email}`}
+//                       className="flex items-center gap-2.5 text-sm text-gray-600 hover:text-[#8C6F3D] transition-colors group/link"
+//                     >
+//                       <div className="p-1.5 bg-gray-100 rounded-lg group-hover/link:bg-[#E8D09E]/20 transition-colors">
+//                         <Mail className="w-3.5 h-3.5" />
+//                       </div>
+//                       <span className="font-medium truncate">{office.email}</span>
+//                     </a>
+//                   </div>
+//                 </div>
+//               </div>
+//             </motion.div>
+//           ))}
+//         </div>
+
+//         {/* CTA to Contact Page */}
+//         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2">
+//           <p className="text-sm text-gray-500">
+//             Ingin berkunjung atau menjadwalkan meeting?
+//           </p>
+//           <Link 
+//             to="/contact"
+//             className="inline-flex items-center gap-2 text-[#8C6F3D] font-bold hover:text-[#6b5530] transition-colors group"
+//           >
+//             <span>Lihat detail kontak lengkap</span>
+//             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+//           </Link>
+//         </div>
+//       </motion.div>
+//     </section>
+//   )
+// }
+
+// ============================================================================
+// OFFICES SECTION - Versi Detail (Konsisten dengan Contact Page)
+// ============================================================================
+// function OfficesSection() {
+//   const hqOffice = OfficesData.find(o => o.type === 'hq')!
+//   const branchOffice = OfficesData.find(o => o.type === 'branch')!
+
+//   return (
+//     <section className="py-16 md:py-24 bg-[#FAF8F5] relative overflow-hidden rounded-3xl border border-[#E8D09E]/30 px-6 md:px-12">
+//       {/* Decorative Background */}
+//       <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/40 rounded-full blur-3xl pointer-events-none" />
+//       <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#8C6F3D]/30 rounded-full blur-3xl pointer-events-none" />
+
+//       <div className="relative max-w-7xl mx-auto">
+        
+//         {/* Section Header */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="text-center max-w-3xl mx-auto mb-16 space-y-4"
+//         >
+//           <div className="inline-flex items-center gap-2 bg-white border border-[#E8D09E]/40 px-4 py-2 rounded-full shadow-sm">
+//             <MapPin className="w-4 h-4 text-[#8C6F3D]" />
+//             <span className="text-xs font-bold text-[#8C6F3D] uppercase tracking-widest">Lokasi Kantor</span>
+//           </div>
+          
+//           <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] tracking-tight">
+//             Kunjungi <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8C6F3D] to-[#C5A059]">Kantor Kami</span>
+//           </h2>
+//           <p className="text-gray-500 text-lg leading-relaxed">
+//             Kami hadir di dua kota besar Indonesia untuk melayani Anda dengan lebih cepat dan efisien.
+//           </p>
+//         </motion.div>
+
+//         {/* ================================================================== */}
+//         {/* KANTOR PUSAT (HQ) - Layout Detail seperti Contact Page */}
+//         {/* ================================================================== */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="mb-12"
+//         >
+//           <div className="flex items-center gap-3 mb-6">
+//             <div className="p-2 bg-gradient-to-br from-[#E8D09E] to-[#C5A059] rounded-xl text-white shadow-md">
+//               <Building2 className="w-5 h-5" />
+//             </div>
+//             <div>
+//               <h3 className="text-xl font-bold text-[#1A1A1A] leading-tight">
+//                 {hqOffice.city}
+//               </h3>
+//               <p className="text-xs font-bold text-[#8C6F3D] uppercase tracking-wider">
+//                 {hqOffice.label}
+//               </p>
+//             </div>
+//           </div>
+
+//           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+//             {/* Map Placeholder */}
+//             <div className="relative rounded-3xl overflow-hidden shadow-xl min-h-[400px] bg-gradient-to-br from-[#1A1A1A] to-[#2a2a2a]">
+//               <div 
+//                 className="absolute inset-0 opacity-20"
+//                 style={{
+//                   backgroundImage: `linear-gradient(rgba(232, 208, 158, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(232, 208, 158, 0.3) 1px, transparent 1px)`,
+//                   backgroundSize: '40px 40px'
+//                 }}
+//               />
+              
+//               <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+//                 <div className="w-20 h-20 bg-[#E8D09E]/20 rounded-2xl flex items-center justify-center mb-4 border border-[#E8D09E]/30">
+//                   <MapPin className="w-10 h-10 text-[#E8D09E]" />
+//                 </div>
+//                 <h4 className="text-xl font-bold text-white mb-2">Kantor Pusat AuthenticGuards</h4>
+//                 <p className="text-sm text-gray-400 mb-6 max-w-sm whitespace-pre-line leading-relaxed">
+//                   {hqOffice.address}
+//                 </p>
+//                 <a
+//                   href={hqOffice.mapsUrl}
+//                   target="_blank"
+//                   rel="noopener noreferrer"
+//                   className="inline-flex items-center gap-2 bg-[#C5A059] text-[#1A1A1A] px-6 py-3 rounded-xl font-bold hover:bg-[#E8D09E] transition-all duration-300 shadow-lg hover:shadow-[#C5A059]/30 hover:-translate-y-0.5"
+//                 >
+//                   <span>Buka di Google Maps</span>
+//                   <ExternalLink className="w-4 h-4" />
+//                 </a>
+//               </div>
+//             </div>
+
+//             {/* Office Details */}
+//             <div className="space-y-4">
+//               {/* Alamat Card */}
+//               <div className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm">
+//                 <div className="flex items-start gap-4">
+//                   <div className="w-12 h-12 bg-[#E8D09E]/20 text-[#8C6F3D] rounded-xl flex items-center justify-center shrink-0">
+//                     <Building2 className="w-6 h-6" />
+//                   </div>
+//                   <div className="flex-1">
+//                     <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Alamat Lengkap</p>
+//                     <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">
+//                       {hqOffice.address}
+//                     </p>
+//                   </div>
+//                 </div>
+//               </div>
+
+//               {/* Kontak Grid */}
+//               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+//                 <a 
+//                   href={`tel:${hqOffice.phone.replace(/\s/g, '')}`}
+//                   className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm hover:border-[#C5A059]/40 hover:shadow-md transition-all group"
+//                 >
+//                   <div className="flex items-center gap-3 mb-3">
+//                     <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+//                       <Phone className="w-5 h-5" />
+//                     </div>
+//                     <h4 className="font-bold text-[#1A1A1A]">Telepon</h4>
+//                   </div>
+//                   <p className="text-sm font-semibold text-[#1A1A1A] group-hover:text-[#8C6F3D] transition-colors">
+//                     {hqOffice.phone}
+//                   </p>
+//                 </a>
+
+//                 <a 
+//                   href={`mailto:${hqOffice.email}`}
+//                   className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm hover:border-[#C5A059]/40 hover:shadow-md transition-all group"
+//                 >
+//                   <div className="flex items-center gap-3 mb-3">
+//                     <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
+//                       <Mail className="w-5 h-5" />
+//                     </div>
+//                     <h4 className="font-bold text-[#1A1A1A]">Email</h4>
+//                   </div>
+//                   <p className="text-sm font-semibold text-[#1A1A1A] group-hover:text-[#8C6F3D] transition-colors truncate">
+//                     {hqOffice.email}
+//                   </p>
+//                 </a>
+//               </div>
+
+//               {/* CTA Kunjungan Bisnis */}
+//               <div className="bg-gradient-to-br from-[#1A1A1A] to-[#2a2a2a] rounded-3xl p-6 text-white shadow-xl relative overflow-hidden">
+//                 <div className="absolute top-0 right-0 w-48 h-48 bg-[#C5A059]/10 rounded-full blur-3xl" />
+                
+//                 <div className="relative z-10">
+//                   <div className="flex items-center gap-2 mb-4">
+//                     <Award className="w-5 h-5 text-[#E8D09E]" />
+//                     <h4 className="font-bold">Kunjungan Bisnis</h4>
+//                   </div>
+//                   <p className="text-sm text-gray-300 leading-relaxed mb-4">
+//                     Untuk kunjungan bisnis atau meeting di kantor pusat, harap buat janji terlebih dahulu.
+//                   </p>
+//                   <a
+//                     href={`mailto:${hqOffice.email}?subject=Permintaan%20Kunjungan%20Kantor%20${hqOffice.city}`}
+//                     className="inline-flex items-center gap-2 text-[#E8D09E] font-bold text-sm hover:text-[#C5A059] transition-colors group"
+//                   >
+//                     <span>Buat Janji Kunjungan</span>
+//                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+//                   </a>
+//                 </div>
+//               </div>
+//             </div>
+//           </div>
+//         </motion.div>
+
+//         {/* ================================================================== */}
+//         {/* KANTOR CABANG - List Compact */}
+//         {/* ================================================================== */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="mb-12"
+//         >
+//           <div className="flex items-center gap-3 mb-6">
+//             <div className="p-2 bg-gray-100 rounded-xl text-gray-600">
+//               <Building2 className="w-5 h-5" />
+//             </div>
+//             <div>
+//               <h3 className="text-xl font-bold text-[#1A1A1A] leading-tight">
+//                 {branchOffice.city}
+//               </h3>
+//               <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">
+//                 {branchOffice.label}
+//               </p>
+//             </div>
+//           </div>
+
+//           <div className="bg-white rounded-3xl p-6 md:p-8 border border-[#E8D09E]/30 shadow-sm">
+//             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+              
+//               {/* Alamat */}
+//               <div className="md:col-span-5">
+//                 <div className="flex items-start gap-3">
+//                   <MapPin className="w-5 h-5 text-[#C5A059] shrink-0 mt-0.5" />
+//                   <div>
+//                     <p className="text-xs font-bold text-[#8C6F3D] uppercase tracking-wider mb-1.5">Alamat</p>
+//                     <p className="text-sm text-[#1A1A1A] leading-relaxed whitespace-pre-line">
+//                       {branchOffice.address}
+//                     </p>
+//                   </div>
+//                 </div>
+//               </div>
+
+//               {/* Kontak */}
+//               <div className="md:col-span-4 space-y-3">
+//                 <a 
+//                   href={`tel:${branchOffice.phone.replace(/\s/g, '')}`}
+//                   className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:border-[#C5A059]/40 hover:bg-[#FAF8F5] transition-all group"
+//                 >
+//                   <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg shrink-0">
+//                     <Phone className="w-4 h-4" />
+//                   </div>
+//                   <div>
+//                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Telepon</p>
+//                     <p className="text-sm font-semibold text-[#1A1A1A] group-hover:text-[#8C6F3D] transition-colors">
+//                       {branchOffice.phone}
+//                     </p>
+//                   </div>
+//                 </a>
+
+//                 <a 
+//                   href={`mailto:${branchOffice.email}`}
+//                   className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:border-[#C5A059]/40 hover:bg-[#FAF8F5] transition-all group"
+//                 >
+//                   <div className="p-2 bg-blue-50 text-blue-600 rounded-lg shrink-0">
+//                     <Mail className="w-4 h-4" />
+//                   </div>
+//                   <div>
+//                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Email</p>
+//                     <p className="text-sm font-semibold text-[#1A1A1A] group-hover:text-[#8C6F3D] transition-colors truncate">
+//                       {branchOffice.email}
+//                     </p>
+//                   </div>
+//                 </a>
+//               </div>
+
+//               {/* Maps Button */}
+//               <div className="md:col-span-3 flex md:justify-end">
+//                 <a
+//                   href={branchOffice.mapsUrl}
+//                   target="_blank"
+//                   rel="noopener noreferrer"
+//                   className="inline-flex items-center gap-2 bg-[#1A1A1A] text-white px-5 py-3 rounded-xl font-bold hover:bg-[#8C6F3D] transition-all duration-300 shadow-md hover:shadow-[#8C6F3D]/30 hover:-translate-y-0.5 text-sm"
+//                 >
+//                   <span>Lihat Peta</span>
+//                   <ExternalLink className="w-3.5 h-3.5" />
+//                 </a>
+//               </div>
+//             </div>
+//           </div>
+//         </motion.div>
+
+//         {/* ================================================================== */}
+//         {/* INFO TAMBAHAN - Jam Operasional & Hari Libur */}
+//         {/* ================================================================== */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"
+//         >
+//           {/* Jam Operasional */}
+//           <div className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm">
+//             <div className="flex items-start gap-3 mb-4">
+//               <div className="p-2 bg-[#E8D09E]/20 text-[#8C6F3D] rounded-lg shrink-0">
+//                 <Clock className="w-5 h-5" />
+//               </div>
+//               <h4 className="font-bold text-[#1A1A1A] text-lg">Jam Operasional</h4>
+//             </div>
+//             <div className="space-y-2.5 text-sm">
+//               <div className="flex justify-between items-center py-2 border-b border-gray-100">
+//                 <span className="text-gray-600">Senin - Kamis</span>
+//                 <span className="font-semibold text-[#1A1A1A]">09:00 - 17:00</span>
+//               </div>
+//               <div className="flex justify-between items-center py-2 border-b border-gray-100">
+//                 <span className="text-gray-600">Jumat</span>
+//                 <span className="font-semibold text-[#1A1A1A]">09:00 - 16:30</span>
+//               </div>
+//               <div className="flex justify-between items-center py-2">
+//                 <span className="text-gray-600">Sabtu - Minggu</span>
+//                 <span className="font-semibold text-red-500">Tutup</span>
+//               </div>
+//             </div>
+//           </div>
+
+//           {/* Hari Libur */}
+//           <div className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm">
+//             <div className="flex items-start gap-3 mb-4">
+//               <div className="p-2 bg-[#E8D09E]/20 text-[#8C6F3D] rounded-lg shrink-0">
+//                 <Calendar className="w-5 h-5" />
+//               </div>
+//               <h4 className="font-bold text-[#1A1A1A] text-lg">Hari Libur</h4>
+//             </div>
+//             <p className="text-sm text-gray-600 leading-relaxed mb-4">
+//               Seluruh kantor AuthenticGuards tutup pada hari libur nasional Indonesia.
+//             </p>
+//             <div className="flex items-start gap-2 text-xs text-gray-500 bg-amber-50 border border-amber-100 rounded-xl p-3">
+//               <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-600" />
+//               <span className="leading-relaxed">Respon email dan telepon mungkin lebih lambat di hari libur dan akhir pekan.</span>
+//             </div>
+//           </div>
+//         </motion.div>
+
+//         {/* CTA ke Contact Page */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="text-center pt-4"
+//         >
+//           <Link 
+//             to="/contact"
+//             className="inline-flex items-center gap-2 text-[#8C6F3D] font-bold hover:text-[#6b5530] transition-colors group"
+//           >
+//             <span>Lihat detail kontak lengkap & formulir pertanyaan</span>
+//             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+//           </Link>
+//         </motion.div>
+//       </div>
+//     </section>
+//   )
+// }
+
+// function OfficesSectionCu() {
+//   // const activeOffice = OfficesData.find(o => o.type === 'hq')!
+  
+//   const listOffice = OfficesData.map(o => ({
+//     id: o.id,
+//     label: o.label,
+//     city: o.city,
+//     address: o.address.split('\n')[0]
+//   }))
+  
+//   const [activeOffice, setActiveOffice]= useState<OfficeProps>(offices[0])
+//   const [isSelect, setIsSelect] = useState<boolean>(false)
+  
+//   const selectOffice = (id: string) => {
+//     const find = OfficesData.find(o => o.id === id)!
+    
+//     if (! find) {
+//       setActiveOffice(offices[0]);
+//       return 
+//     }
+    
+//     setActiveOffice(find)
+//   }
+  
+//   // sesuaikan kode sisanya
+  
+//   return (
+//     <section className="py-16 md:py-24 bg-[#FAF8F5] relative overflow-hidden rounded-3xl border border-[#E8D09E]/30 px-6 md:px-12">
+//       {/* Decorative Background */}
+//       <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/40 rounded-full blur-3xl pointer-events-none" />
+//       <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#8C6F3D]/30 rounded-full blur-3xl pointer-events-none" />
+
+//       <div className="relative max-w-7xl mx-auto">
+        
+//         {/* Section Header */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="text-center max-w-3xl mx-auto mb-16 space-y-4"
+//         >
+//           <div className="inline-flex items-center gap-2 bg-white border border-[#E8D09E]/40 px-4 py-2 rounded-full shadow-sm">
+//             <MapPin className="w-4 h-4 text-[#8C6F3D]" />
+//             <span className="text-xs font-bold text-[#8C6F3D] uppercase tracking-widest">Lokasi Kantor</span>
+//           </div>
+          
+//           <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] tracking-tight">
+//             Kunjungi <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8C6F3D] to-[#C5A059]">Kantor Kami</span>
+//           </h2>
+//           <p className="text-gray-500 text-lg leading-relaxed">
+//             Kami hadir di dua kota besar Indonesia untuk melayani Anda dengan lebih cepat dan efisien.
+//           </p>
+//         </motion.div>
+        
+//         {/* ================================================================== */}
+//         {/* KANTOR PUSAT (HQ) - Layout Detail seperti Contact Page */}
+//         {/* ================================================================== */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="mb-12"
+//         >
+//           {/* <div className="flex items-center gap-3 mb-6">
+//             <div className="p-2 bg-gradient-to-br from-[#E8D09E] to-[#C5A059] rounded-xl text-white shadow-md">
+//               <Building2 className="w-5 h-5" />
+//             </div>
+//             <div className='flex flex-wrap items-center gap-2'>
+//               <h3 className="text-2xl font-bold text-[#1A1A1A] leading-tight">
+//                 {activeOffice.city}
+//               </h3>
+//               -
+//               <p className="text-xs font-bold text-[#8C6F3D] uppercase tracking-wider">
+//                 {activeOffice.label}
+//               </p>
+//             </div>
+//           </div> */}
+          
+//           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+//             {/* Map Placeholder */}
+//             <div className="relative rounded-3xl overflow-hidden shadow-xl min-h-[400px] bg-gradient-to-br from-[#1A1A1A] to-[#2a2a2a]">
+//               <div 
+//                 className="absolute inset-0 opacity-20"
+//                 style={{
+//                   backgroundImage: `linear-gradient(rgba(232, 208, 158, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(232, 208, 158, 0.3) 1px, transparent 1px)`,
+//                   backgroundSize: '40px 40px'
+//                 }}
+//               />
+              
+//               <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+//                 <div className="w-20 h-20 bg-[#E8D09E]/20 rounded-2xl flex items-center justify-center mb-4 border border-[#E8D09E]/30">
+//                   <MapPin className="w-10 h-10 text-[#E8D09E]" />
+//                 </div>
+//                 <h4 className="text-xl font-bold text-white mb-2">{activeOffice.label} AuthenticGuards</h4>
+//                 <p className="text-sm text-gray-400 mb-6 max-w-sm whitespace-pre-line leading-relaxed">
+//                   {activeOffice.address}
+//                 </p>
+//                 <a
+//                   href={activeOffice.mapsUrl}
+//                   target="_blank"
+//                   rel="noopener noreferrer"
+//                   className="inline-flex items-center gap-2 bg-[#C5A059] text-[#1A1A1A] px-6 py-3 rounded-xl font-bold hover:bg-[#E8D09E] transition-all duration-300 shadow-lg hover:shadow-[#C5A059]/30 hover:-translate-y-0.5"
+//                 >
+//                   <span>Buka di Google Maps</span>
+//                   <ExternalLink className="w-4 h-4" />
+//                 </a>
+//               </div>
+//             </div>
+
+//             {/* Office Details */}
+//             <div className="space-y-4">
+//               <div className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm relative">
+//                 <div className="flex items-start gap-4">
+//                   <div className="w-12 h-12 bg-[#E8D09E]/20 text-[#8C6F3D] rounded-xl flex items-center justify-center shrink-0">
+//                     <Building2 className="w-6 h-6" />
+//                   </div>
+//                   <div>
+//                     <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">{activeOffice.label}</p>
+//                     <h3 className="text-lg font-bold text-[#1A1A1A] mb-2">PT. Autentikasi Garda Teknologi</h3>
+//                     <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">
+//                       {activeOffice.address}
+//                     </p>
+//                   </div>
+//                 </div>
+//                 <button
+//                   type='button'
+//                   className='absolute right-2 top-2 p-2 rounded-full border border-black cursor-pointer'
+//                   onClick={() => setIsSelect(! isSelect)}
+//                 >
+//                   <ChevronDown className={`transition-transform ${isSelect ? 'rotate-0' : '-rotate-90'}` } />
+//                 </button>
+//               </div>
+              
+//               {/* Kontak Grid */}
+//               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+//                 <a 
+//                   href={`tel:${activeOffice.phone.replace(/\s/g, '')}`}
+//                   className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm hover:border-[#C5A059]/40 hover:shadow-md transition-all group"
+//                 >
+//                   <div className="flex items-center gap-3 mb-3">
+//                     <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+//                       <Phone className="w-5 h-5" />
+//                     </div>
+//                     <h4 className="font-bold text-[#1A1A1A]">Telepon</h4>
+//                   </div>
+//                   <p className="text-sm font-semibold text-[#1A1A1A] group-hover:text-[#8C6F3D] transition-colors">
+//                     {activeOffice.phone}
+//                   </p>
+//                 </a>
+
+//                 <a 
+//                   href={`mailto:${activeOffice.email}`}
+//                   className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm hover:border-[#C5A059]/40 hover:shadow-md transition-all group"
+//                 >
+//                   <div className="flex items-center gap-3 mb-3">
+//                     <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
+//                       <Mail className="w-5 h-5" />
+//                     </div>
+//                     <h4 className="font-bold text-[#1A1A1A]">Email</h4>
+//                   </div>
+//                   <p className="text-sm font-semibold text-[#1A1A1A] group-hover:text-[#8C6F3D] transition-colors truncate">
+//                     {activeOffice.email}
+//                   </p>
+//                 </a>
+//               </div>
+
+//               {/* CTA Kunjungan Bisnis */}
+//               <div className="bg-gradient-to-br from-[#1A1A1A] to-[#2a2a2a] rounded-3xl p-6 text-white shadow-xl relative overflow-hidden">
+//                 <div className="absolute top-0 right-0 w-48 h-48 bg-[#C5A059]/10 rounded-full blur-3xl" />
+                
+//                 <div className="relative z-10">
+//                   <div className="flex items-center gap-2 mb-4">
+//                     <Award className="w-5 h-5 text-[#E8D09E]" />
+//                     <h4 className="font-bold">Kunjungan Bisnis</h4>
+//                   </div>
+//                   <p className="text-sm text-gray-300 leading-relaxed mb-4">
+//                     Untuk kunjungan bisnis atau meeting di kantor pusat, harap buat janji terlebih dahulu.
+//                   </p>
+//                   <a
+//                     href={`mailto:${activeOffice.email}?subject=Permintaan%20Kunjungan%20Kantor%20${activeOffice.city}`}
+//                     className="inline-flex items-center gap-2 text-[#E8D09E] font-bold text-sm hover:text-[#C5A059] transition-colors group"
+//                   >
+//                     <span>Buat Janji Kunjungan</span>
+//                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+//                   </a>
+//                 </div>
+//               </div>
+//             </div>
+//           </div>
+//         </motion.div>
+        
+//         {/* CTA ke Contact Page */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="text-center pt-4"
+//         >
+//           <Link 
+//             to="/contact"
+//             className="inline-flex items-center gap-2 text-[#8C6F3D] font-bold hover:text-[#6b5530] transition-colors group"
+//           >
+//             <span>Lihat detail kontak lengkap & formulir pertanyaan</span>
+//             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+//           </Link>
+//         </motion.div>
+//       </div>
+//     </section>
+//   )
+// }
+
+// ============================================================================
+// OFFICES SECTION - Versi Accordion (Expandable/Collapsible)
+// ============================================================================
+// function OfficesSection() {
+//   // Track kantor mana yang dibuka - HQ default terbuka
+//   const [expandedOffices, setExpandedOffices] = useState<Set<string>>(
+//     new Set(['jakarta'])
+//   )
+
+//   const toggleOffice = (id: string) => {
+//     setExpandedOffices(prev => {
+//       const newSet = new Set(prev)
+//       if (newSet.has(id)) {
+//         newSet.delete(id)
+//       } else {
+//         newSet.add(id)
+//       }
+//       return newSet
+//     })
+//   }
+
+//   return (
+//     <section className="py-16 md:py-24 bg-[#FAF8F5] relative overflow-hidden rounded-3xl border border-[#E8D09E]/30 px-6 md:px-12">
+//       {/* Decorative Background */}
+//       <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/5 rounded-full blur-3xl pointer-events-none" />
+//       <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#8C6F3D]/5 rounded-full blur-3xl pointer-events-none" />
+
+//       <div className="relative max-w-5xl mx-auto">
+        
+//         {/* Section Header */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="text-center max-w-3xl mx-auto mb-12 space-y-4"
+//         >
+//           <div className="inline-flex items-center gap-2 bg-white border border-[#E8D09E]/40 px-4 py-2 rounded-full shadow-sm">
+//             <MapPin className="w-4 h-4 text-[#8C6F3D]" />
+//             <span className="text-xs font-bold text-[#8C6F3D] uppercase tracking-widest">Lokasi Kantor</span>
+//           </div>
+          
+//           <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] tracking-tight">
+//             Kantor Kami <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8C6F3D] to-[#C5A059]">di Indonesia</span>
+//           </h2>
+//           <p className="text-gray-500 text-lg leading-relaxed">
+//             Klik pada kantor untuk melihat detail alamat dan kontak. Kami hadir di kota-kota besar untuk melayani Anda.
+//           </p>
+
+//           <div className="flex items-center justify-center gap-2 text-xs text-gray-500 bg-white px-3 py-1.5 rounded-full border border-gray-200 shadow-sm w-fit mx-auto">
+//             <Globe className="w-3.5 h-3.5 text-[#8C6F3D]" />
+//             <span>{OfficesData.length} Lokasi Kantor</span>
+//           </div>
+//         </motion.div>
+
+//         {/* Accordion List */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="space-y-4"
+//         >
+//           {OfficesData.map((office) => {
+//             const isExpanded = expandedOfficesData.has(office.id)
+//             const isHQ = office.type === 'hq'
+
+//             return (
+//               <motion.div
+//                 key={office.id}
+//                 layout
+//                 className={`bg-white rounded-2xl border transition-all duration-300 overflow-hidden ${
+//                   isExpanded
+//                     ? isHQ 
+//                       ? 'border-[#C5A059]/40 shadow-lg shadow-[#E8D09E]/10'
+//                       : 'border-[#E8D09E]/40 shadow-md'
+//                     : 'border-[#E8D09E]/20 shadow-sm hover:border-[#C5A059]/30 hover:shadow-md'
+//                 }`}
+//               >
+//                 {/* Header - Always Visible */}
+//                 <button
+//                   onClick={() => toggleOffice(office.id)}
+//                   className="w-full flex items-center gap-4 p-5 md:p-6 text-left group"
+//                 >
+//                   {/* Icon Badge */}
+//                   <div className={`p-3 rounded-xl shrink-0 transition-all duration-300 ${
+//                     isHQ
+//                       ? 'bg-gradient-to-br from-[#E8D09E] to-[#C5A059] text-white shadow-md'
+//                       : isExpanded
+//                         ? 'bg-[#E8D09E]/20 text-[#8C6F3D]'
+//                         : 'bg-gray-100 text-gray-600'
+//                   }`}>
+//                     <Building2 className="w-5 h-5" />
+//                   </div>
+
+//                   {/* City & Label */}
+//                   <div className="flex-1 min-w-0">
+//                     <div className="flex items-center gap-2 flex-wrap mb-1">
+//                       <h3 className="text-lg md:text-xl font-bold text-[#1A1A1A]">
+//                         {office.city}
+//                       </h3>
+//                       <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+//                         isHQ
+//                           ? 'bg-[#E8D09E]/30 text-[#8C6F3D]'
+//                           : 'bg-gray-100 text-gray-500'
+//                       }`}>
+//                         {office.label}
+//                       </span>
+//                       {isExpanded && (
+//                         <motion.span
+//                           initial={{ opacity: 0, scale: 0.8 }}
+//                           animate={{ opacity: 1, scale: 1 }}
+//                           className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700"
+//                         >
+//                           Aktif
+//                         </motion.span>
+//                       )}
+//                     </div>
+//                     <p className="text-xs md:text-sm text-gray-500 truncate">
+//                       {isExpanded ? office.description : `${office.phone} • ${office.email}`}
+//                     </p>
+//                   </div>
+
+//                   {/* Chevron Icon */}
+//                   <motion.div
+//                     animate={{ rotate: isExpanded ? 180 : 0 }}
+//                     transition={{ duration: 0.3, ease: "easeInOut" }}
+//                     className={`p-2 rounded-full transition-colors ${
+//                       isExpanded
+//                         ? 'bg-[#E8D09E]/20 text-[#8C6F3D]'
+//                         : 'bg-gray-100 text-gray-500 group-hover:bg-[#E8D09E]/10 group-hover:text-[#8C6F3D]'
+//                     }`}
+//                   >
+//                     <ChevronDown className="w-5 h-5" />
+//                   </motion.div>
+//                 </button>
+
+//                 {/* Expandable Content */}
+//                 <AnimatePresence initial={false}>
+//                   {isExpanded && (
+//                     <motion.div
+//                       initial={{ height: 0, opacity: 0 }}
+//                       animate={{ height: 'auto', opacity: 1 }}
+//                       exit={{ height: 0, opacity: 0 }}
+//                       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+//                       className="overflow-hidden"
+//                     >
+//                       <div className="px-5 md:px-6 pb-6 pt-2 border-t border-[#E8D09E]/20 space-y-4">
+                        
+//                         {/* Address Card */}
+//                         <div className="flex items-start gap-3 p-4 bg-[#FAF8F5] rounded-xl border border-[#E8D09E]/20">
+//                           <MapPin className="w-5 h-5 text-[#C5A059] shrink-0 mt-0.5" />
+//                           <div className="flex-1 min-w-0">
+//                             <p className="text-xs font-bold text-[#8C6F3D] uppercase tracking-wider mb-1.5">Alamat Lengkap</p>
+//                             <p className="text-sm text-[#1A1A1A] leading-relaxed whitespace-pre-line">
+//                               {office.address}
+//                             </p>
+//                           </div>
+//                         </div>
+
+//                         {/* Contact Grid */}
+//                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+//                           {/* Phone */}
+//                           <a 
+//                             href={`tel:${office.phone.replace(/\s/g, '')}`}
+//                             className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:border-[#C5A059]/40 hover:bg-[#FAF8F5] transition-all group/link"
+//                           >
+//                             <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg shrink-0">
+//                               <Phone className="w-4 h-4" />
+//                             </div>
+//                             <div className="flex-1 min-w-0">
+//                               <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Telepon</p>
+//                               <p className="text-sm font-semibold text-[#1A1A1A] group-hover/link:text-[#8C6F3D] transition-colors">
+//                                 {office.phone}
+//                               </p>
+//                             </div>
+//                           </a>
+
+//                           {/* Email */}
+//                           <a 
+//                             href={`mailto:${office.email}`}
+//                             className="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:border-[#C5A059]/40 hover:bg-[#FAF8F5] transition-all group/link"
+//                           >
+//                             <div className="p-2 bg-blue-50 text-blue-600 rounded-lg shrink-0">
+//                               <Mail className="w-4 h-4" />
+//                             </div>
+//                             <div className="flex-1 min-w-0">
+//                               <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Email</p>
+//                               <p className="text-sm font-semibold text-[#1A1A1A] truncate group-hover/link:text-[#8C6F3D] transition-colors">
+//                                 {office.email}
+//                               </p>
+//                             </div>
+//                           </a>
+//                         </div>
+
+//                         {/* Maps Button */}
+//                         <a
+//                           href={office.mapsUrl}
+//                           target="_blank"
+//                           rel="noopener noreferrer"
+//                           className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold transition-all duration-300 ${
+//                             isHQ
+//                               ? 'bg-[#1A1A1A] text-white hover:bg-[#8C6F3D] shadow-md hover:shadow-[#8C6F3D]/30 hover:-translate-y-0.5'
+//                               : 'bg-white border-2 border-[#1A1A1A] text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white'
+//                           }`}
+//                         >
+//                           <MapPin className="w-4 h-4" />
+//                           <span>Lihat di Google Maps</span>
+//                           <ExternalLink className="w-3.5 h-3.5" />
+//                         </a>
+//                       </div>
+//                     </motion.div>
+//                   )}
+//                 </AnimatePresence>
+//               </motion.div>
+//             )
+//           })}
+//         </motion.div>
+
+//         {/* Info Box */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="mt-8 bg-white border border-[#E8D09E]/30 rounded-2xl p-5 flex items-start gap-4"
+//         >
+//           <div className="p-2.5 bg-[#E8D09E]/20 text-[#8C6F3D] rounded-xl shrink-0 mt-0.5">
+//             <MessageCircle className="w-5 h-5" />
+//           </div>
+//           <div className="space-y-1">
+//             <h4 className="font-bold text-[#1A1A1A] text-base">Perlu Meeting Langsung?</h4>
+//             <p className="text-sm text-gray-600 leading-relaxed">
+//               Untuk meeting bisnis atau konsultasi langsung, silakan hubungi kami terlebih dahulu melalui email atau WhatsApp untuk menjadwalkan kunjungan.
+//             </p>
+//           </div>
+//         </motion.div>
+
+//         {/* CTA to Contact Page */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="text-center pt-6"
+//         >
+//           <Link 
+//             to="/contact"
+//             className="inline-flex items-center gap-2 text-[#8C6F3D] font-bold hover:text-[#6b5530] transition-colors group"
+//           >
+//             <span>Lihat detail kontak lengkap & jam operasional</span>
+//             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+//           </Link>
+//         </motion.div>
+//       </div>
+//     </section>
+//   )
+// }
+
+// ============================================================================
+// OFFICES SECTION - Accordion dengan Detail Kaya
+// ============================================================================
+// function OfficesSection() {
+  
+  
+//   const defaultExpandedId = OfficesData.find(o => o.type === 'hq')?.id || offices[0]?.id
+//   const [expandedId, setExpandedId] = useState<string | null>(defaultExpandedId || null)
+
+//   const toggleOffice = (id: string) => {
+//     setExpandedId(prev => (prev === id ? null : id))
+//   }
+
+//   return (
+//     <section className="py-16 md:py-24 bg-[#FAF8F5] relative overflow-hidden rounded-3xl border border-[#E8D09E]/30 px-6 md:px-12">
+//       {/* Decorative Background */}
+//       <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/5 rounded-full blur-3xl pointer-events-none" />
+//       <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#8C6F3D]/5 rounded-full blur-3xl pointer-events-none" />
+
+//       <div className="relative max-w-5xl mx-auto">
+        
+//         {/* Section Header */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="text-center max-w-3xl mx-auto mb-12 space-y-4"
+//         >
+//           <div className="inline-flex items-center gap-2 bg-white border border-[#E8D09E]/40 px-4 py-2 rounded-full shadow-sm">
+//             <MapPin className="w-4 h-4 text-[#8C6F3D]" />
+//             <span className="text-xs font-bold text-[#8C6F3D] uppercase tracking-widest">Lokasi Kantor</span>
+//           </div>
+          
+//           <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] tracking-tight">
+//             Kantor Kami <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8C6F3D] to-[#C5A059]">di Indonesia</span>
+//           </h2>
+//           <p className="text-gray-500 text-lg leading-relaxed">
+//             Klik pada kantor untuk melihat detail lengkap. Kami hadir di kota-kota besar untuk melayani Anda.
+//           </p>
+
+//           <div className="flex items-center justify-center gap-2 text-xs text-gray-500 bg-white px-3 py-1.5 rounded-full border border-gray-200 shadow-sm w-fit mx-auto">
+//             <Building2 className="w-3.5 h-3.5 text-[#8C6F3D]" />
+//             <span>{OfficesData.length} Lokasi Kantor</span>
+//           </div>
+//         </motion.div>
+
+//         {/* ================================================================== */}
+//         {/* ACCORDION LIST */}
+//         {/* ================================================================== */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="space-y-4 mb-12"
+//         >
+//           {OfficesData.map((office) => {
+//             const isExpanded = expandedId === office.id
+//             const isHQ = office.type === 'hq'
+
+//             return (
+//               <motion.div
+//                 key={office.id}
+//                 layout
+//                 className={`bg-white rounded-2xl border transition-all duration-300 overflow-hidden ${
+//                   isExpanded
+//                     ? isHQ 
+//                       ? 'border-[#C5A059]/40 shadow-lg shadow-[#E8D09E]/10'
+//                       : 'border-[#E8D09E]/40 shadow-md'
+//                     : 'border-[#E8D09E]/20 shadow-sm hover:border-[#C5A059]/30 hover:shadow-md'
+//                 }`}
+//               >
+//                 {/* ============================================================ */}
+//                 {/* HEADER - Always Visible, Clickable */}
+//                 {/* ============================================================ */}
+//                 <button
+//                   onClick={() => toggleOffice(office.id)}
+//                   className="w-full flex items-center gap-4 p-5 md:p-6 text-left group"
+//                 >
+//                   {/* Icon Badge */}
+//                   <div className={`p-3 rounded-xl shrink-0 transition-all duration-300 ${
+//                     isHQ
+//                       ? 'bg-gradient-to-br from-[#E8D09E] to-[#C5A059] text-white shadow-md'
+//                       : isExpanded
+//                         ? 'bg-[#E8D09E]/20 text-[#8C6F3D]'
+//                         : 'bg-gray-100 text-gray-600'
+//                   }`}>
+//                     <Building2 className="w-5 h-5" />
+//                   </div>
+
+//                   {/* City & Label */}
+//                   <div className="flex-1 min-w-0">
+//                     <div className="flex items-center gap-2 flex-wrap mb-1">
+//                       <h3 className="text-lg md:text-xl font-bold text-[#1A1A1A]">
+//                         {office.city}
+//                       </h3>
+//                       <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+//                         isHQ
+//                           ? 'bg-[#E8D09E]/30 text-[#8C6F3D]'
+//                           : 'bg-gray-100 text-gray-500'
+//                       }`}>
+//                         {office.label}
+//                       </span>
+//                       {isExpanded && (
+//                         <motion.span
+//                           initial={{ opacity: 0, scale: 0.8 }}
+//                           animate={{ opacity: 1, scale: 1 }}
+//                           className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700"
+//                         >
+//                           Aktif
+//                         </motion.span>
+//                       )}
+//                     </div>
+//                     <p className="text-xs md:text-sm text-gray-500 truncate">
+//                       {isExpanded ? office.description : `${office.phone} • ${office.email}`}
+//                     </p>
+//                   </div>
+
+//                   {/* Chevron Icon */}
+//                   <motion.div
+//                     animate={{ rotate: isExpanded ? 180 : 0 }}
+//                     transition={{ duration: 0.3, ease: "easeInOut" }}
+//                     className={`p-2 rounded-full transition-colors ${
+//                       isExpanded
+//                         ? 'bg-[#E8D09E]/20 text-[#8C6F3D]'
+//                         : 'bg-gray-100 text-gray-500 group-hover:bg-[#E8D09E]/10 group-hover:text-[#8C6F3D]'
+//                     }`}
+//                   >
+//                     <ChevronDown className="w-5 h-5" />
+//                   </motion.div>
+//                 </button>
+
+//                 {/* ============================================================ */}
+//                 {/* EXPANDABLE CONTENT - Detail Kaya */}
+//                 {/* ============================================================ */}
+//                 <AnimatePresence initial={false}>
+//                   {isExpanded && (
+//                     <motion.div
+//                       initial={{ height: 0, opacity: 0 }}
+//                       animate={{ height: 'auto', opacity: 1 }}
+//                       exit={{ height: 0, opacity: 0 }}
+//                       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+//                       className="overflow-hidden"
+//                     >
+//                       <div className="px-5 md:px-6 pb-6 pt-2 border-t border-[#E8D09E]/20">
+                        
+//                         {/* Grid 2 Kolom: Map + Details */}
+//                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                          
+//                           {/* Map Placeholder */}
+//                           <div className="relative rounded-2xl overflow-hidden shadow-lg min-h-[320px] bg-gradient-to-br from-[#1A1A1A] to-[#2a2a2a]">
+//                             <div 
+//                               className="absolute inset-0 opacity-20"
+//                               style={{
+//                                 backgroundImage: `linear-gradient(rgba(232, 208, 158, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(232, 208, 158, 0.3) 1px, transparent 1px)`,
+//                                 backgroundSize: '40px 40px'
+//                               }}
+//                             />
+                            
+//                             <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+//                               <div className="w-16 h-16 bg-[#E8D09E]/20 rounded-2xl flex items-center justify-center mb-3 border border-[#E8D09E]/30">
+//                                 <MapPin className="w-8 h-8 text-[#E8D09E]" />
+//                               </div>
+//                               <h4 className="text-lg font-bold text-white mb-2">
+//                                 {office.city} - {office.label}
+//                               </h4>
+//                               <p className="text-xs text-gray-400 mb-5 max-w-sm whitespace-pre-line leading-relaxed">
+//                                 {office.address}
+//                               </p>
+//                               <a
+//                                 href={office.mapsUrl}
+//                                 target="_blank"
+//                                 rel="noopener noreferrer"
+//                                 className="inline-flex items-center gap-2 bg-[#C5A059] text-[#1A1A1A] px-5 py-2.5 rounded-xl font-bold hover:bg-[#E8D09E] transition-all duration-300 shadow-lg hover:shadow-[#C5A059]/30 hover:-translate-y-0.5 text-sm"
+//                               >
+//                                 <span>Buka di Google Maps</span>
+//                                 <ExternalLink className="w-3.5 h-3.5" />
+//                               </a>
+//                             </div>
+//                           </div>
+
+//                           {/* Office Details */}
+//                           <div className="space-y-4">
+//                             {/* Alamat Card */}
+//                             <div className="bg-[#FAF8F5] rounded-2xl p-5 border border-[#E8D09E]/20">
+//                               <div className="flex items-start gap-3">
+//                                 <div className="w-10 h-10 bg-[#E8D09E]/30 text-[#8C6F3D] rounded-lg flex items-center justify-center shrink-0">
+//                                   <Building2 className="w-5 h-5" />
+//                                 </div>
+//                                 <div className="flex-1 min-w-0">
+//                                   <p className="text-xs font-bold text-[#8C6F3D] uppercase tracking-wider mb-1">Alamat Lengkap</p>
+//                                   <p className="text-sm text-[#1A1A1A] leading-relaxed whitespace-pre-line">
+//                                     {office.address}
+//                                   </p>
+//                                 </div>
+//                               </div>
+//                             </div>
+
+//                             {/* Kontak Grid */}
+//                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+//                               <a 
+//                                 href={`tel:${office.phone.replace(/\s/g, '')}`}
+//                                 className="flex items-center gap-3 p-3 rounded-xl bg-white border border-gray-100 hover:border-[#C5A059]/40 hover:bg-white transition-all group/link shadow-sm"
+//                               >
+//                                 <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg shrink-0">
+//                                   <Phone className="w-4 h-4" />
+//                                 </div>
+//                                 <div className="flex-1 min-w-0">
+//                                   <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Telepon</p>
+//                                   <p className="text-sm font-semibold text-[#1A1A1A] group-hover/link:text-[#8C6F3D] transition-colors">
+//                                     {office.phone}
+//                                   </p>
+//                                 </div>
+//                               </a>
+
+//                               <a 
+//                                 href={`mailto:${office.email}`}
+//                                 className="flex items-center gap-3 p-3 rounded-xl bg-white border border-gray-100 hover:border-[#C5A059]/40 hover:bg-white transition-all group/link shadow-sm"
+//                               >
+//                                 <div className="p-2 bg-blue-50 text-blue-600 rounded-lg shrink-0">
+//                                   <Mail className="w-4 h-4" />
+//                                 </div>
+//                                 <div className="flex-1 min-w-0">
+//                                   <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Email</p>
+//                                   <p className="text-sm font-semibold text-[#1A1A1A] truncate group-hover/link:text-[#8C6F3D] transition-colors">
+//                                     {office.email}
+//                                   </p>
+//                                 </div>
+//                               </a>
+//                             </div>
+
+//                             {/* CTA - Jadwalkan Demo (Pengganti Kunjungan Bisnis) */}
+//                             <div className="bg-gradient-to-br from-[#1A1A1A] to-[#2a2a2a] rounded-2xl p-5 text-white relative overflow-hidden">
+//                               <div className="absolute top-0 right-0 w-40 h-40 bg-[#C5A059]/10 rounded-full blur-3xl" />
+                              
+//                               <div className="relative z-10">
+//                                 <div className="flex items-center gap-2 mb-3">
+//                                   <Handshake className="w-5 h-5 text-[#E8D09E]" />
+//                                   <h4 className="font-bold text-base">Jadwalkan Demo & Kemitraan</h4>
+//                                 </div>
+//                                 <p className="text-xs text-gray-300 leading-relaxed mb-4">
+//                                   Tertarik mengintegrasikan AuthenticGuards ke produk Anda? Tim sales kami siap mendemokan sistem dan mendiskusikan paket kemitraan.
+//                                 </p>
+//                                 <Link
+//                                   to={`/contact?office=${office.id}&subject=demo`}
+//                                   className="inline-flex items-center gap-2 text-[#E8D09E] font-bold text-sm hover:text-[#C5A059] transition-colors group"
+//                                 >
+//                                   <span>Hubungi Tim Sales</span>
+//                                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+//                                 </Link>
+//                               </div>
+//                             </div>
+//                           </div>
+//                         </div>
+//                       </div>
+//                     </motion.div>
+//                   )}
+//                 </AnimatePresence>
+//               </motion.div>
+//             )
+//           })}
+//         </motion.div>
+
+//         {/* ================================================================== */}
+//         {/* INFO TAMBAHAN - Jam Operasional & Hari Libur (Global) */}
+//         {/* ================================================================== */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"
+//         >
+//           {/* Jam Operasional */}
+//           <div className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm">
+//             <div className="flex items-start gap-3 mb-4">
+//               <div className="p-2 bg-[#E8D09E]/20 text-[#8C6F3D] rounded-lg shrink-0">
+//                 <Clock className="w-5 h-5" />
+//               </div>
+//               <h4 className="font-bold text-[#1A1A1A] text-lg">Jam Operasional</h4>
+//             </div>
+//             <div className="space-y-2.5 text-sm">
+//               <div className="flex justify-between items-center py-2 border-b border-gray-100">
+//                 <span className="text-gray-600">Senin - Kamis</span>
+//                 <span className="font-semibold text-[#1A1A1A]">09:00 - 17:00</span>
+//               </div>
+//               <div className="flex justify-between items-center py-2 border-b border-gray-100">
+//                 <span className="text-gray-600">Jumat</span>
+//                 <span className="font-semibold text-[#1A1A1A]">09:00 - 16:30</span>
+//               </div>
+//               <div className="flex justify-between items-center py-2">
+//                 <span className="text-gray-600">Sabtu - Minggu</span>
+//                 <span className="font-semibold text-red-500">Tutup</span>
+//               </div>
+//             </div>
+//             <p className="text-xs text-gray-500 mt-4 pt-4 border-t border-gray-100">
+//               * Berlaku untuk seluruh kantor AuthenticGuards di Indonesia
+//             </p>
+//           </div>
+
+//           {/* Hari Libur */}
+//           <div className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm">
+//             <div className="flex items-start gap-3 mb-4">
+//               <div className="p-2 bg-[#E8D09E]/20 text-[#8C6F3D] rounded-lg shrink-0">
+//                 <Calendar className="w-5 h-5" />
+//               </div>
+//               <h4 className="font-bold text-[#1A1A1A] text-lg">Hari Libur</h4>
+//             </div>
+//             <p className="text-sm text-gray-600 leading-relaxed mb-4">
+//               Seluruh kantor AuthenticGuards tutup pada hari libur nasional Indonesia.
+//             </p>
+//             <div className="flex items-start gap-2 text-xs text-gray-500 bg-amber-50 border border-amber-100 rounded-xl p-3">
+//               <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-600" />
+//               <span className="leading-relaxed">Respon email dan telepon mungkin lebih lambat di hari libur dan akhir pekan.</span>
+//             </div>
+//           </div>
+//         </motion.div>
+
+//         {/* CTA ke Contact Page */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="text-center pt-4"
+//         >
+//           <Link 
+//             to="/contact"
+//             className="inline-flex items-center gap-2 text-[#8C6F3D] font-bold hover:text-[#6b5530] transition-colors group"
+//           >
+//             <span>Lihat detail kontak lengkap & formulir pertanyaan</span>
+//             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+//           </Link>
+//         </motion.div>
+//       </div>
+//     </section>
+//   )
+// }
+
+// function OfficesSection() {
+//   const [activeOffice, setActiveOffice] = useState<OfficeProps>(OfficesData[0])
+//   const [isSelect, setIsSelect] = useState<boolean>(false)
+  
+//   const selectOffice = (id: string) => {
+//     const find = OfficesData.find(o => o.id === id)
+    
+//     if (!find) {
+//       setActiveOffice(OfficesData[0])
+//       setIsSelect(false)
+//       return 
+//     }
+    
+//     setActiveOffice(find)
+//     setIsSelect(false)
+//   }
+  
+//   return (
+//     <section className="py-16 md:py-24 bg-[#FAF8F5] relative overflow-hidden rounded-3xl border border-[#E8D09E]/30 px-6 md:px-12">
+//       {/* Decorative Background */}
+//       <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/40 rounded-full blur-3xl pointer-events-none" />
+//       <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#8C6F3D]/30 rounded-full blur-3xl pointer-events-none" />
+
+//       <div className="relative max-w-7xl mx-auto">
+        
+//         {/* Section Header */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="text-center max-w-3xl mx-auto mb-16 space-y-4"
+//         >
+//           <div className="inline-flex items-center gap-2 bg-white border border-[#E8D09E]/40 px-4 py-2 rounded-full shadow-sm">
+//             <MapPin className="w-4 h-4 text-[#8C6F3D]" />
+//             <span className="text-xs font-bold text-[#8C6F3D] uppercase tracking-widest">Lokasi Kantor</span>
+//           </div>
+          
+//           <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] tracking-tight">
+//             Kunjungi <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8C6F3D] to-[#C5A059]">Kantor Kami</span>
+//           </h2>
+//           <p className="text-gray-500 text-lg leading-relaxed">
+//             Pilih kantor terdekat untuk menghubungi kami atau melakukan kunjungan bisnis.
+//           </p>
+//         </motion.div>
+        
+//         {/* ================================================================== */}
+//         {/* OFFICE SELECTOR & DETAIL */}
+//         {/* ================================================================== */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="mb-12"
+//         >
+//           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+//             {/* Map Placeholder */}
+//             <div className="relative rounded-3xl overflow-hidden shadow-xl min-h-[400px] bg-gradient-to-br from-[#1A1A1A] to-[#2a2a2a]">
+//               <div 
+//                 className="absolute inset-0 opacity-20"
+//                 style={{
+//                   backgroundImage: `linear-gradient(rgba(232, 208, 158, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(232, 208, 158, 0.3) 1px, transparent 1px)`,
+//                   backgroundSize: '40px 40px'
+//                 }}
+//               />
+              
+//               <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+//                 <div className="w-20 h-20 bg-[#E8D09E]/20 rounded-2xl flex items-center justify-center mb-4 border border-[#E8D09E]/30">
+//                   <MapPin className="w-10 h-10 text-[#E8D09E]" />
+//                 </div>
+//                 <h4 className="text-xl font-bold text-white mb-2">{activeOffice.label} AuthenticGuards</h4>
+//                 <p className="text-sm text-gray-400 mb-6 max-w-sm whitespace-pre-line leading-relaxed">
+//                   {activeOffice.address}
+//                 </p>
+//                 <a
+//                   href={activeOffice.mapsUrl}
+//                   target="_blank"
+//                   rel="noopener noreferrer"
+//                   className="inline-flex items-center gap-2 bg-[#C5A059] text-[#1A1A1A] px-6 py-3 rounded-xl font-bold hover:bg-[#E8D09E] transition-all duration-300 shadow-lg hover:shadow-[#C5A059]/30 hover:-translate-y-0.5"
+//                 >
+//                   <span>Buka di Google Maps</span>
+//                   <ExternalLink className="w-4 h-4" />
+//                 </a>
+//               </div>
+//             </div>
+
+//             {/* Office Details */}
+//             <div className="space-y-4">
+//               {/* Alamat Card dengan Selector */}
+//               <div className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm relative">
+//                 <div className="flex items-start gap-4 pr-12">
+//                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${
+//                     activeOffice.type === 'hq' 
+//                       ? 'bg-gradient-to-br from-[#E8D09E] to-[#C5A059] text-white shadow-md'
+//                       : 'bg-[#E8D09E]/20 text-[#8C6F3D]'
+//                   }`}>
+//                     <Building2 className="w-6 h-6" />
+//                   </div>
+//                   <div className="flex-1 min-w-0">
+//                     <div className="flex items-center gap-2 flex-wrap mb-1 relative w-fit">
+//                       <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">{activeOffice.label}</p>
+//                       {activeOffice.type === 'hq' && (
+//                         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E8D09E]/30 text-[#8C6F3D] absolute left-[110%] -top-1">
+//                           HQ
+//                         </span>
+//                       )}
+//                     </div>
+//                     <h3 className="text-lg font-bold text-[#1A1A1A] mb-2">PT. Autentikasi Garda Teknologi</h3>
+//                     <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">
+//                       {activeOffice.address}
+//                     </p>
+//                   </div>
+//                 </div>
+                
+//                 {/* Selector Button */}
+//                 <button
+//                   type='button'
+//                   className='absolute right-4 top-4 p-2.5 rounded-xl border border-gray-200 hover:border-[#C5A059]/40 hover:bg-[#FAF8F5] transition-all cursor-pointer group'
+//                   onClick={() => setIsSelect(!isSelect)}
+//                 >
+//                   <ChevronDown className={`w-5 h-5 text-gray-600 group-hover:text-[#8C6F3D] transition-transform duration-300 ${isSelect ? 'rotate-180' : 'rotate-0'}`} />
+//                 </button>
+
+//                 {/* Dropdown Office List */}
+//                 <AnimatePresence>
+//                   {isSelect && (
+//                     <>
+//                       {/* Backdrop */}
+//                       <motion.div
+//                         initial={{ opacity: 0 }}
+//                         animate={{ opacity: 1 }}
+//                         exit={{ opacity: 0 }}
+//                         transition={{ duration: 0.2 }}
+//                         className="fixed inset-0 z-40"
+//                         onClick={() => setIsSelect(false)}
+//                       />
+
+//                       {/* Dropdown Panel */}
+//                       <motion.div
+//                         initial={{ opacity: 0, y: -10, scale: 0.95 }}
+//                         animate={{ opacity: 1, y: 0, scale: 1 }}
+//                         exit={{ opacity: 0, y: -10, scale: 0.95 }}
+//                         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+//                         className="absolute right-4 top-16 z-50 w-[calc(100%-2rem)] max-w-md bg-white rounded-2xl border border-[#E8D09E]/30 shadow-2xl overflow-hidden"
+//                       >
+//                         {/* Header */}
+//                         <div className="px-4 py-3 bg-[#FAF8F5] border-b border-[#E8D09E]/20">
+//                           <p className="text-xs font-bold text-[#8C6F3D] uppercase tracking-wider">
+//                             Pilih Kantor ({OfficesData.length} Lokasi)
+//                           </p>
+//                         </div>
+
+//                         {/* Office List */}
+//                         <div className="max-h-[320px] overflow-y-auto">
+//                           {OfficesData.map((office) => {
+//                             const isActive = office.id === activeOffice.id
+//                             const isHQ = office.type === 'hq'
+//                             const firstLineAddress = office.address.split('\n')[0]
+
+//                             return (
+//                               <button
+//                                 key={office.id}
+//                                 onClick={() => selectOffice(office.id)}
+//                                 className={`w-full px-4 py-3 text-left transition-all border-b border-gray-100 last:border-b-0 group/item ${
+//                                   isActive
+//                                     ? 'bg-[#FAF8F5]'
+//                                     : 'hover:bg-[#FAF8F5]/50'
+//                                 }`}
+//                               >
+//                                 <div className="flex items-start gap-3">
+//                                   {/* Icon */}
+//                                   <div className={`p-2 rounded-lg shrink-0 ${
+//                                     isHQ
+//                                       ? 'bg-gradient-to-br from-[#E8D09E] to-[#C5A059] text-white'
+//                                       : isActive
+//                                         ? 'bg-[#E8D09E]/20 text-[#8C6F3D]'
+//                                         : 'bg-gray-100 text-gray-600'
+//                                   }`}>
+//                                     <Building2 className="w-4 h-4" />
+//                                   </div>
+
+//                                   {/* Content */}
+//                                   <div className="flex-1 min-w-0">
+//                                     <div className="flex items-center gap-2 mb-0.5">
+//                                       <h4 className={`text-sm font-bold truncate ${
+//                                         isActive ? 'text-[#1A1A1A]' : 'text-gray-700 group-hover/item:text-[#1A1A1A]'
+//                                       }`}>
+//                                         {office.city}
+//                                       </h4>
+//                                       <span className={`text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${
+//                                         isHQ
+//                                           ? 'bg-[#E8D09E]/30 text-[#8C6F3D]'
+//                                           : 'bg-gray-100 text-gray-500'
+//                                       }`}>
+//                                         {office.label}
+//                                       </span>
+//                                     </div>
+//                                     <p className="text-xs text-gray-500 truncate">
+//                                       {firstLineAddress}
+//                                     </p>
+//                                   </div>
+
+//                                   {/* Active Indicator */}
+//                                   {isActive && (
+//                                     <motion.div
+//                                       initial={{ scale: 0 }}
+//                                       animate={{ scale: 1 }}
+//                                       className="p-1 bg-[#E8D09E]/30 rounded-full shrink-0"
+//                                     >
+//                                       <Check className="w-3.5 h-3.5 text-[#8C6F3D]" />
+//                                     </motion.div>
+//                                   )}
+//                                 </div>
+//                               </button>
+//                             )
+//                           })}
+//                         </div>
+
+//                         {/* Footer */}
+//                         <div className="px-4 py-3 bg-[#FAF8F5] border-t border-[#E8D09E]/20">
+//                           <Link 
+//                             to="/contact"
+//                             className="inline-flex items-center gap-2 text-xs font-bold text-[#8C6F3D] hover:text-[#6b5530] transition-colors group/link"
+//                           >
+//                             <span>Lihat semua detail kontak</span>
+//                             <ArrowRight className="w-3 h-3 group-hover/link:translate-x-0.5 transition-transform" />
+//                           </Link>
+//                         </div>
+//                       </motion.div>
+//                     </>
+//                   )}
+//                 </AnimatePresence>
+//               </div>
+              
+//               {/* ================================================================== */}
+//               {/* INFO GRID - Jam Operasional & Hari Libur */}
+//               {/* ================================================================== */}
+//               <div className="grid grid-cols-1 gap-4">
+//                 <div className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm">
+//                   <div className="flex items-start gap-3 mb-3">
+//                     <Clock className="w-5 h-5 text-[#8C6F3D] shrink-0" />
+//                     <h4 className="font-bold text-[#1A1A1A]">Jam Operasional</h4>
+//                   </div>
+//                   <div className="space-y-2 text-sm">
+//                     <div className="flex justify-between">
+//                       <span className="text-gray-600">Senin - Kamis</span>
+//                       <span className="font-semibold text-[#1A1A1A]">09:00 - 17:00</span>
+//                     </div>
+//                     <div className="flex justify-between">
+//                       <span className="text-gray-600">Jumat</span>
+//                       <span className="font-semibold text-[#1A1A1A]">09:00 - 16:30</span>
+//                     </div>
+//                     <div className="flex justify-between">
+//                       <span className="text-gray-600">Sabtu - Minggu</span>
+//                       <span className="font-semibold text-red-500">Tutup</span>
+//                     </div>
+//                   </div>
+//                 </div>
+                
+//                 <div className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm">
+//                   <div className="flex items-start gap-3 mb-3">
+//                     <Calendar className="w-5 h-5 text-[#8C6F3D] shrink-0" />
+//                     <h4 className="font-bold text-[#1A1A1A]">Hari Libur</h4>
+//                   </div>
+//                   <p className="text-sm text-gray-600 leading-relaxed mb-3">
+//                     Kantor tutup pada hari libur nasional Indonesia.
+//                   </p>
+//                   <div className="flex items-center gap-2 text-xs text-gray-500">
+//                     <AlertCircle className="w-3.5 h-3.5" />
+//                     <span>Respon mungkin lebih lambat di hari libur</span>
+//                   </div>
+//                 </div>
+//               </div>
+              
+//               {/* ================================================================== */}
+//               {/* CTA - Hubungi Kantor Ini */}
+//               {/* ================================================================== */}
+//               <div className="bg-gradient-to-br from-[#1A1A1A] to-[#2a2a2a] rounded-3xl p-6 text-white shadow-xl relative overflow-hidden">
+//                 <div className="absolute top-0 right-0 w-48 h-48 bg-[#C5A059]/10 rounded-full blur-3xl" />
+                
+//                 <div className="relative z-10">
+//                   <div className="flex items-center gap-2 mb-4">
+//                     <Award className="w-5 h-5 text-[#E8D09E]" />
+//                     <h4 className="font-bold">Butuh Informasi Lebih Lanjut?</h4>
+//                   </div>
+//                   <p className="text-sm text-gray-300 leading-relaxed mb-4">
+//                     Untuk pertanyaan seputar kantor {activeOffice.city}, kemitraan, atau kunjungan bisnis, silakan hubungi tim kami melalui halaman kontak.
+//                   </p>
+//                   <Link
+//                     to="/contact"
+//                     className="inline-flex items-center gap-2 text-[#E8D09E] font-bold text-sm hover:text-[#C5A059] transition-colors group"
+//                   >
+//                     <span>Hubungi Kami</span>
+//                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+//                   </Link>
+//                 </div>
+//               </div>
+//             </div>
+//           </div>
+//         </motion.div>
+        
+//         {/* CTA ke Contact Page */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="text-center pt-4"
+//         >
+//           <Link 
+//             to="/contact"
+//             className="inline-flex items-center gap-2 text-[#8C6F3D] font-bold hover:text-[#6b5530] transition-colors group"
+//           >
+//             <span>Lihat detail kontak lengkap & formulir pertanyaan</span>
+//             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+//           </Link>
+//         </motion.div>
+//       </div>
+//     </section>
+//   )
+// }
+
+// function OfficesSection() {
+//   const [activeOffice, setActiveOffice] = useState<OfficeProps>(OfficesData[0])
+//   const [isSelect, setIsSelect] = useState<boolean>(false)
+  
+//   const selectOffice = (id: string) => {
+//     const find = OfficesData.find(o => o.id === id)
+    
+//     if (!find) {
+//       setActiveOffice(OfficesData[0])
+//       setIsSelect(false)
+//       return 
+//     }
+    
+//     setActiveOffice(find)
+//     setIsSelect(false)
+//   }
+  
+//   return (
+//     <section className="py-16 md:py-24 bg-[#FAF8F5] relative overflow-hidden rounded-3xl border border-[#E8D09E]/30 px-6 md:px-12">
+//       {/* Decorative Background */}
+//       <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/40 rounded-full blur-3xl pointer-events-none" />
+//       <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#8C6F3D]/30 rounded-full blur-3xl pointer-events-none" />
+
+//       <div className="relative max-w-7xl mx-auto">
+        
+//         {/* Section Header */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="text-center max-w-3xl mx-auto mb-16 space-y-4"
+//         >
+//           <div className="inline-flex items-center gap-2 bg-white border border-[#E8D09E]/40 px-4 py-2 rounded-full shadow-sm">
+//             <MapPin className="w-4 h-4 text-[#8C6F3D]" />
+//             <span className="text-xs font-bold text-[#8C6F3D] uppercase tracking-widest">Lokasi Kantor</span>
+//           </div>
+          
+//           <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] tracking-tight">
+//             Kunjungi <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8C6F3D] to-[#C5A059]">Kantor Kami</span>
+//           </h2>
+//           <p className="text-gray-500 text-lg leading-relaxed">
+//             Pilih kantor terdekat untuk menghubungi kami atau melakukan kunjungan bisnis.
+//           </p>
+//         </motion.div>
+        
+//         {/* Office Selector & Detail */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="mb-12"
+//         >
+//           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+//             {/* Map Placeholder */}
+//             <div className="relative rounded-3xl overflow-hidden shadow-xl min-h-[400px] bg-gradient-to-br from-[#1A1A1A] to-[#2a2a2a]">
+//               <div 
+//                 className="absolute inset-0 opacity-20"
+//                 style={{
+//                   backgroundImage: `linear-gradient(rgba(232, 208, 158, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(232, 208, 158, 0.3) 1px, transparent 1px)`,
+//                   backgroundSize: '40px 40px'
+//                 }}
+//               />
+              
+//               <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+//                 <div className="w-20 h-20 bg-[#E8D09E]/20 rounded-2xl flex items-center justify-center mb-4 border border-[#E8D09E]/30">
+//                   <MapPin className="w-10 h-10 text-[#E8D09E]" />
+//                 </div>
+//                 <h4 className="text-xl font-bold text-white mb-2">{activeOffice.label} AuthenticGuards</h4>
+//                 <p className="text-sm text-gray-400 mb-6 max-w-sm whitespace-pre-line leading-relaxed">
+//                   {activeOffice.address}
+//                 </p>
+//                 <a
+//                   href={activeOffice.mapsUrl}
+//                   target="_blank"
+//                   rel="noopener noreferrer"
+//                   className="inline-flex items-center gap-2 bg-[#C5A059] text-[#1A1A1A] px-6 py-3 rounded-xl font-bold hover:bg-[#E8D09E] transition-all duration-300 shadow-lg hover:shadow-[#C5A059]/30 hover:-translate-y-0.5"
+//                 >
+//                   <span>Buka di Google Maps</span>
+//                   <ExternalLink className="w-4 h-4" />
+//                 </a>
+//               </div>
+//             </div>
+
+//             {/* Office Details */}
+//             <div className="space-y-4">
+//               {/* Alamat Card dengan Selector */}
+//               <div className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm relative">
+//                 <div className="flex items-start gap-4 pr-12">
+//                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${
+//                     activeOffice.type === 'hq' 
+//                       ? 'bg-gradient-to-br from-[#E8D09E] to-[#C5A059] text-white shadow-md'
+//                       : 'bg-[#E8D09E]/20 text-[#8C6F3D]'
+//                   }`}>
+//                     <Building2 className="w-6 h-6" />
+//                   </div>
+//                   <div className="flex-1 min-w-0">
+//                     <div className="flex items-center gap-2 flex-wrap mb-1">
+//                       <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">{activeOffice.label}</p>
+//                       {activeOffice.type === 'hq' && (
+//                         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E8D09E]/30 text-[#8C6F3D]">
+//                           HQ
+//                         </span>
+//                       )}
+//                       {activeOffice.type === 'regional' && (
+//                         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">
+//                           {activeOffice.country}
+//                         </span>
+//                       )}
+//                     </div>
+//                     <h3 className="text-lg font-bold text-[#1A1A1A] mb-2">PT. Autentikasi Garda Teknologi</h3>
+//                     <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">
+//                       {activeOffice.address}
+//                     </p>
+//                   </div>
+//                 </div>
+                
+//                 {/* Selector Button */}
+//                 <button
+//                   type='button'
+//                   className='absolute right-4 top-4 p-2.5 rounded-xl border border-gray-200 hover:border-[#C5A059]/40 hover:bg-[#FAF8F5] transition-all cursor-pointer group'
+//                   onClick={() => setIsSelect(!isSelect)}
+//                 >
+//                   <ChevronDown className={`w-5 h-5 text-gray-600 group-hover:text-[#8C6F3D] transition-transform duration-300 ${isSelect ? 'rotate-180' : 'rotate-0'}`} />
+//                 </button>
+
+//                 {/* Dropdown Office List */}
+//                 <AnimatePresence>
+//                   {isSelect && (
+//                     <>
+//                       {/* Backdrop */}
+//                       <motion.div
+//                         initial={{ opacity: 0 }}
+//                         animate={{ opacity: 1 }}
+//                         exit={{ opacity: 0 }}
+//                         transition={{ duration: 0.2 }}
+//                         className="fixed inset-0 z-40"
+//                         onClick={() => setIsSelect(false)}
+//                       />
+
+//                       {/* Dropdown Panel */}
+//                       <motion.div
+//                         initial={{ opacity: 0, y: -10, scale: 0.95 }}
+//                         animate={{ opacity: 1, y: 0, scale: 1 }}
+//                         exit={{ opacity: 0, y: -10, scale: 0.95 }}
+//                         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+//                         className="absolute right-4 top-16 z-50 w-[calc(100%-2rem)] max-w-md bg-white rounded-2xl border border-[#E8D09E]/30 shadow-2xl overflow-hidden"
+//                       >
+//                         {/* Header */}
+//                         <div className="px-4 py-3 bg-[#FAF8F5] border-b border-[#E8D09E]/20">
+//                           <p className="text-xs font-bold text-[#8C6F3D] uppercase tracking-wider">
+//                             Pilih Kantor ({OfficesData.length} Lokasi)
+//                           </p>
+//                         </div>
+
+//                         {/* Office List */}
+//                         <div className="max-h-[320px] overflow-y-auto">
+//                           {OfficesData.map((office) => {
+//                             const isActive = office.id === activeOffice.id
+//                             const isHQ = office.type === 'hq'
+//                             const firstLineAddress = office.address.split('\n')[0]
+
+//                             return (
+//                               <button
+//                                 key={office.id}
+//                                 onClick={() => selectOffice(office.id)}
+//                                 className={`w-full px-4 py-3 text-left transition-all border-b border-gray-100 last:border-b-0 group/item ${
+//                                   isActive
+//                                     ? 'bg-[#FAF8F5]'
+//                                     : 'hover:bg-[#FAF8F5]/50'
+//                                 }`}
+//                               >
+//                                 <div className="flex items-start gap-3">
+//                                   {/* Icon */}
+//                                   <div className={`p-2 rounded-lg shrink-0 ${
+//                                     isHQ
+//                                       ? 'bg-gradient-to-br from-[#E8D09E] to-[#C5A059] text-white'
+//                                       : isActive
+//                                         ? 'bg-[#E8D09E]/20 text-[#8C6F3D]'
+//                                         : 'bg-gray-100 text-gray-600'
+//                                   }`}>
+//                                     <Building2 className="w-4 h-4" />
+//                                   </div>
+
+//                                   {/* Content */}
+//                                   <div className="flex-1 min-w-0">
+//                                     <div className="flex items-center gap-2 mb-0.5">
+//                                       <h4 className={`text-sm font-bold truncate ${
+//                                         isActive ? 'text-[#1A1A1A]' : 'text-gray-700 group-hover/item:text-[#1A1A1A]'
+//                                       }`}>
+//                                         {office.city}
+//                                       </h4>
+//                                       <span className={`text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${
+//                                         isHQ
+//                                           ? 'bg-[#E8D09E]/30 text-[#8C6F3D]'
+//                                           : 'bg-gray-100 text-gray-500'
+//                                       }`}>
+//                                         {office.label}
+//                                       </span>
+//                                     </div>
+//                                     <p className="text-xs text-gray-500 truncate">
+//                                       {firstLineAddress}
+//                                     </p>
+//                                   </div>
+
+//                                   {/* Active Indicator */}
+//                                   {isActive && (
+//                                     <motion.div
+//                                       initial={{ scale: 0 }}
+//                                       animate={{ scale: 1 }}
+//                                       className="p-1 bg-emerald-100 rounded-full shrink-0"
+//                                     >
+//                                       <Check className="w-3.5 h-3.5 text-emerald-600" />
+//                                     </motion.div>
+//                                   )}
+//                                 </div>
+//                               </button>
+//                             )
+//                           })}
+//                         </div>
+
+//                         {/* Footer */}
+//                         <div className="px-4 py-3 bg-[#FAF8F5] border-t border-[#E8D09E]/20">
+//                           <Link 
+//                             to="/contact"
+//                             className="inline-flex items-center gap-2 text-xs font-bold text-[#8C6F3D] hover:text-[#6b5530] transition-colors group/link"
+//                           >
+//                             <span>Lihat semua detail kontak</span>
+//                             <ArrowRight className="w-3 h-3 group-hover/link:translate-x-0.5 transition-transform" />
+//                           </Link>
+//                         </div>
+//                       </motion.div>
+//                     </>
+//                   )}
+//                 </AnimatePresence>
+//               </div>
+
+//               {/* Kontak Grid */}
+//               <div className="grid grid-cols-1 gap-4">
+//                 <div className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm">
+//                   <div className="flex items-start gap-3 mb-3">
+//                     <Phone className="w-5 h-5 text-[#8C6F3D] shrink-0" />
+//                     <h4 className="font-bold text-[#1A1A1A]">Telepon</h4>
+//                   </div>
+//                   <a 
+//                     href={activeOffice.phoneLink}
+//                     className="text-sm font-semibold text-[#1A1A1A] hover:text-[#8C6F3D] transition-colors"
+//                   >
+//                     {activeOffice.phoneDisplay}
+//                   </a>
+//                 </div>
+
+//                 <div className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm">
+//                   <div className="flex items-start gap-3 mb-3">
+//                     <Mail className="w-5 h-5 text-[#8C6F3D] shrink-0" />
+//                     <h4 className="font-bold text-[#1A1A1A]">Email</h4>
+//                   </div>
+//                   <a 
+//                     href={`mailto:${activeOffice.email}`}
+//                     className="text-sm font-semibold text-[#1A1A1A] hover:text-[#8C6F3D] transition-colors truncate block"
+//                   >
+//                     {activeOffice.email}
+//                   </a>
+//                 </div>
+//               </div>
+
+//               {/* CTA Kunjungan Bisnis */}
+//               <div className="bg-gradient-to-br from-[#1A1A1A] to-[#2a2a2a] rounded-3xl p-6 text-white shadow-xl relative overflow-hidden">
+//                 <div className="absolute top-0 right-0 w-48 h-48 bg-[#C5A059]/10 rounded-full blur-3xl" />
+                
+//                 <div className="relative z-10">
+//                   <div className="flex items-center gap-2 mb-4">
+//                     <Award className="w-5 h-5 text-[#E8D09E]" />
+//                     <h4 className="font-bold">Kunjungan Bisnis</h4>
+//                   </div>
+//                   <p className="text-sm text-gray-300 leading-relaxed mb-4">
+//                     Untuk kunjungan bisnis atau meeting di {activeOffice.city}, harap buat janji terlebih dahulu.
+//                   </p>
+//                   <a
+//                     href={`mailto:${activeOffice.email}?subject=Permintaan%20Kunjungan%20Kantor%20${activeOffice.city}`}
+//                     className="inline-flex items-center gap-2 text-[#E8D09E] font-bold text-sm hover:text-[#C5A059] transition-colors group"
+//                   >
+//                     <span>Buat Janji Kunjungan</span>
+//                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+//                   </a>
+//                 </div>
+//               </div>
+//             </div>
+//           </div>
+//         </motion.div>
+        
+//         {/* CTA ke Contact Page */}
+//         <motion.div
+//           variants={fadeInUp}
+//           initial="initial"
+//           whileInView="whileInView"
+//           viewport={{ once: true }}
+//           className="text-center pt-4"
+//         >
+//           <Link 
+//             to="/contact"
+//             className="inline-flex items-center gap-2 text-[#8C6F3D] font-bold hover:text-[#6b5530] transition-colors group"
+//           >
+//             <span>Lihat detail kontak lengkap & formulir pertanyaan</span>
+//             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+//           </Link>
+//         </motion.div>
+//       </div>
+//     </section>
+//   )
+// }
+
+function OfficesSection() {
+  const [activeOffice, setActiveOffice] = useState<OfficeProps>(OfficesData[0])
+  const [isSelect, setIsSelect] = useState<boolean>(false)
+  
+  const selectOffice = (id: string) => {
+    const find = OfficesData.find(o => o.id === id)
+    if (find) {
+      setActiveOffice(find)
+      setIsSelect(false)
+    }
+  }
+  
+  return (
+    <section className="py-16 md:py-24 bg-[#FAF8F5] relative overflow-hidden rounded-3xl border border-[#E8D09E]/30 px-6 md:px-12">
+      {/* Decorative Background */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/40 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#8C6F3D]/30 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="relative max-w-7xl mx-auto">
+        
+        {/* Section Header */}
+        <motion.div
+          variants={fadeInUp}
+          initial="initial"
+          whileInView="whileInView"
+          viewport={{ once: true }}
+          className="text-center max-w-3xl mx-auto mb-16 space-y-4"
+        >
+          <div className="inline-flex items-center gap-2 bg-white border border-[#E8D09E]/40 px-4 py-2 rounded-full shadow-sm">
+            <MapPin className="w-4 h-4 text-[#8C6F3D]" />
+            <span className="text-xs font-bold text-[#8C6F3D] uppercase tracking-widest">Lokasi Kantor</span>
+          </div>
+          
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] tracking-tight">
+            Kunjungi <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8C6F3D] to-[#C5A059]">Kantor Kami</span>
+          </h2>
+          <p className="text-gray-500 text-lg leading-relaxed">
+            Pilih kantor untuk melihat informasi lengkap dan cara menghubungi kami.
+          </p>
+        </motion.div>
+        
+        {/* Office Selector & Compact Info */}
+        <motion.div
+          variants={fadeInUp}
+          initial="initial"
+          whileInView="whileInView"
+          viewport={{ once: true }}
+          className="mb-12"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            {/* Map Placeholder */}
+            <div className="relative rounded-3xl overflow-hidden shadow-xl min-h-[400px] bg-gradient-to-br from-[#1A1A1A] to-[#2a2a2a]">
+              <div 
+                className="absolute inset-0 opacity-20"
+                style={{
+                  backgroundImage: `linear-gradient(rgba(232, 208, 158, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(232, 208, 158, 0.3) 1px, transparent 1px)`,
+                  backgroundSize: '40px 40px'
+                }}
+              />
+              
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+                <div className="w-20 h-20 bg-[#E8D09E]/20 rounded-2xl flex items-center justify-center mb-4 border border-[#E8D09E]/30">
+                  <MapPin className="w-10 h-10 text-[#E8D09E]" />
+                </div>
+                <h4 className="text-xl font-bold text-white mb-2">{activeOffice.label} AuthenticGuards</h4>
+                <p className="text-sm text-gray-400 mb-6 max-w-sm whitespace-pre-line leading-relaxed">
+                  {activeOffice.address}
+                </p>
+                <a
+                  href={activeOffice.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-[#C5A059] text-[#1A1A1A] px-6 py-3 rounded-xl font-bold hover:bg-[#E8D09E] transition-all duration-300 shadow-lg hover:shadow-[#C5A059]/30 hover:-translate-y-0.5"
+                >
+                  <span>Buka di Google Maps</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+
+            {/* Office Details - Compact */}
+            <div className="space-y-4">
+              {/* Alamat Card dengan Selector */}
+              <div className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm relative">
+                <div className="flex items-start gap-4 pr-12">
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${
+                    activeOffice.type === 'hq' 
+                      ? 'bg-gradient-to-br from-[#E8D09E] to-[#C5A059] text-white shadow-md'
+                      : 'bg-[#E8D09E]/20 text-[#8C6F3D]'
+                  }`}>
+                    <Building2 className="w-6 h-6" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap mb-1">
+                      <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">{activeOffice.label}</p>
+                      {activeOffice.type === 'hq' && (
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E8D09E]/30 text-[#8C6F3D]">
+                          HQ
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-lg font-bold text-[#1A1A1A] mb-2">PT. Autentikasi Garda Teknologi</h3>
+                    <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">
+                      {activeOffice.address}
+                    </p>
+                  </div>
+                </div>
+                
+                {/* Selector Button */}
+                <button
+                  type='button'
+                  className='absolute right-4 top-4 p-2.5 rounded-xl border border-gray-200 hover:border-[#C5A059]/40 hover:bg-[#FAF8F5] transition-all cursor-pointer group'
+                  onClick={() => setIsSelect(!isSelect)}
+                >
+                  <ChevronDown className={`w-5 h-5 text-gray-600 group-hover:text-[#8C6F3D] transition-transform duration-300 ${isSelect ? 'rotate-180' : 'rotate-0'}`} />
+                </button>
+
+                {/* Dropdown Office List */}
+                <AnimatePresence>
+                  {isSelect && (
+                    <>
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="fixed inset-0 z-40"
+                        onClick={() => setIsSelect(false)}
+                      />
+
+                      <motion.div
+                        initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                        className="absolute right-4 top-16 z-50 w-[calc(100%-2rem)] max-w-md bg-white rounded-2xl border border-[#E8D09E]/30 shadow-2xl overflow-hidden"
+                      >
+                        <div className="px-4 py-3 bg-[#FAF8F5] border-b border-[#E8D09E]/20">
+                          <p className="text-xs font-bold text-[#8C6F3D] uppercase tracking-wider">
+                            Pilih Kantor ({OfficesData.length} Lokasi)
+                          </p>
+                        </div>
+
+                        <div className="max-h-[320px] overflow-y-auto">
+                          {OfficesData.map((office) => {
+                            const isActive = office.id === activeOffice.id
+                            const isHQ = office.type === 'hq'
+                            const firstLineAddress = office.address.split('\n')[0]
+
+                            return (
+                              <button
+                                key={office.id}
+                                onClick={() => selectOffice(office.id)}
+                                className={`w-full px-4 py-3 text-left transition-all border-b border-gray-100 last:border-b-0 group/item ${
+                                  isActive ? 'bg-[#FAF8F5]' : 'hover:bg-[#FAF8F5]/50'
+                                }`}
+                              >
+                                <div className="flex items-start gap-3">
+                                  <div className={`p-2 rounded-lg shrink-0 ${
+                                    isHQ
+                                      ? 'bg-gradient-to-br from-[#E8D09E] to-[#C5A059] text-white'
+                                      : isActive
+                                        ? 'bg-[#E8D09E]/20 text-[#8C6F3D]'
+                                        : 'bg-gray-100 text-gray-600'
+                                  }`}>
+                                    <Building2 className="w-4 h-4" />
+                                  </div>
+
+                                  <div className="flex-1 min-w-0">
+                                    <div className="flex items-center gap-2 mb-0.5">
+                                      <h4 className={`text-sm font-bold truncate ${
+                                        isActive ? 'text-[#1A1A1A]' : 'text-gray-700 group-hover/item:text-[#1A1A1A]'
+                                      }`}>
+                                        {office.city}
+                                      </h4>
+                                      <span className={`text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${
+                                        isHQ
+                                          ? 'bg-[#E8D09E]/30 text-[#8C6F3D]'
+                                          : 'bg-gray-100 text-gray-500'
+                                      }`}>
+                                        {office.label}
+                                      </span>
+                                    </div>
+                                    <p className="text-xs text-gray-500 truncate">
+                                      {firstLineAddress}
+                                    </p>
+                                  </div>
+
+                                  {isActive && (
+                                    <motion.div
+                                      initial={{ scale: 0 }}
+                                      animate={{ scale: 1 }}
+                                      className="p-1 bg-emerald-100 rounded-full shrink-0"
+                                    >
+                                      <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                    </motion.div>
+                                  )}
+                                </div>
+                              </button>
+                            )
+                          })}
+                        </div>
+                      </motion.div>
+                    </>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Operating Hours - Compact Preview */}
+              <div className="bg-white rounded-3xl p-6 border border-[#E8D09E]/30 shadow-sm">
+                <div className="flex items-start gap-3 mb-3">
+                  <Clock className="w-5 h-5 text-[#8C6F3D] shrink-0" />
+                  <h4 className="font-bold text-[#1A1A1A]">Jam Operasional</h4>
+                </div>
+                <div className="space-y-2 text-sm">
+                  {activeOffice.operatingHours.map((item, idx) => (
+                    <div key={idx} className="flex justify-between">
+                      <span className="text-gray-600">{item.day}</span>
+                      <span className={`font-semibold ${item.isClosed ? 'text-red-500' : 'text-[#1A1A1A]'}`}>
+                        {item.hours}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              {/* CTA - Navigate to Contact */}
+              <Link
+                to="/contact"
+                className="bg-gradient-to-br from-[#1A1A1A] to-[#2a2a2a] rounded-3xl p-6 text-white shadow-xl relative overflow-hidden block group"
+              >
+                <div className="absolute top-0 right-0 w-48 h-48 bg-[#C5A059]/10 rounded-full blur-3xl" />
+                
+                <div className="relative z-10">
+                  <div className="flex items-center gap-2 mb-3">
+                    <MessageCircle className="w-5 h-5 text-[#E8D09E]" />
+                    <h4 className="font-bold">Butuh Informasi Lengkap?</h4>
+                  </div>
+                  <p className="text-sm text-gray-300 leading-relaxed mb-4">
+                    Lihat detail kontak, formulir pertanyaan, dan informasi lengkap lainnya di halaman Contact kami.
+                  </p>
+                  <div className="inline-flex items-center gap-2 text-[#E8D09E] font-bold text-sm group-hover:text-[#C5A059] transition-colors">
+                    <span>Kunjungi Halaman Contact</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+
+function ValuesSection() {
+  const values = [
+    {
+      icon: <Lock className="w-8 h-8" />,
+      title: "Keamanan Tingkat Tinggi",
+      desc: "Menggunakan kombinasi hologram fisik dan enkripsi digital yang saling memvalidasi untuk mencegah duplikasi."
+    },
+    {
+      icon: <Eye className="w-8 h-8" />,
+      title: "Transparansi Penuh",
+      desc: "Konsumen berhak mengetahui riwayat dan status keaslian produk secara instan dan tanpa biaya tambahan."
+    },
+    {
+      icon: <Zap className="w-8 h-8" />,
+      title: "Inovasi Berkelanjutan",
+      desc: "Kami terus memperbarui algoritma deteksi dan infrastruktur server untuk mengimbangi metode pemalsuan terbaru."
+    },
+    {
+      icon: <Users className="w-8 h-8" />,
+      title: "Berpusat pada Pengguna",
+      desc: "Desain antarmuka yang intuitif memastikan siapa pun, dari berbagai kalangan, dapat melakukan verifikasi dengan mudah."
+    }
+  ]
+
+  return (
+    <section className="py-16 bg-[#FAF8F5] rounded-3xl border border-[#E8D09E]/30 px-6 md:px-12">
+      <motion.div 
+        className="text-center max-w-3xl mx-auto mb-12"
+        variants={fadeInUp}
+        initial="initial"
+        whileInView="whileInView"
+        viewport={{ once: true }}
+      >
+        <h2 className="text-3xl md:text-4xl font-bold text-[#1A1A1A] tracking-tight mb-4">
+          Nilai-Nilai Inti Kami
+        </h2>
+        <p className="text-gray-600 text-lg">
+          Prinsip yang memandu setiap keputusan dan pengembangan fitur di AuthenticGuards.
+        </p>
+      </motion.div>
+
+      <motion.div 
+        className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6"
+        variants={staggerContainer}
+        initial="initial"
+        whileInView="whileInView"
+        viewport={{ once: true }}
+      >
+        {values.map((value, idx) => (
+          <motion.div 
+            key={idx}
+            variants={fadeInUp}
+            className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+          >
+            <div className="w-14 h-14 bg-[#E8D09E]/20 text-[#8C6F3D] rounded-xl flex items-center justify-center mb-5">
+              {value.icon}
+            </div>
+            <h3 className="text-xl font-bold text-[#1A1A1A] mb-3">{value.title}</h3>
+            <p className="text-sm text-gray-600 leading-relaxed">{value.desc}</p>
+          </motion.div>
+        ))}
+      </motion.div>
+    </section>
+  )
+}
+
+function TeamSection() {
+  // ============================================================================
+  // TODO: GANTI DATA DI BAWAH INI DENGAN PROFIL TIM MANAJEMEN/FOUNDER YANG SEBENARNYA
+  // Data saat ini masih DUMMY/PLACEHOLDER untuk keperluan layout
+  // ============================================================================
+  const team = [
+    {
+      name: "Budi Santoso", // TODO: Ganti dengan nama asli
+      role: "Founder & CEO",
+      image: placeholderFounderImage, // TODO: Ganti dengan foto asli
+      desc: "10+ tahun pengalaman di bidang cybersecurity dan supply chain management."
+    },
+    {
+      name: "Siti Aminah", // TODO: Ganti dengan nama asli
+      role: "Chief Technology Officer",
+      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400", // TODO: Ganti
+      desc: "Ahli dalam arsitektur sistem terdistribusi dan enkripsi data."
+    },
+    {
+      name: "Rizky Pratama", // TODO: Ganti dengan nama asli
+      role: "Head of Partnerships",
+      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400", // TODO: Ganti
+      desc: "Membangun relasi strategis dengan brand-brand terkemuka di Asia Pasifik."
+    }
+  ]
+
+  return (
+    <section className="py-16 md:py-24">
+      <motion.div 
+        className="text-center max-w-3xl mx-auto mb-12"
+        variants={fadeInUp}
+        initial="initial"
+        whileInView="whileInView"
+        viewport={{ once: true }}
+      >
+        <h2 className="text-3xl md:text-4xl font-bold text-[#1A1A1A] tracking-tight mb-4">
+          Dipimpin oleh Para Ahli
+        </h2>
+        <p className="text-gray-600 text-lg">
+          Tim kami terdiri dari profesional yang berdedikasi untuk memberantas produk palsu.
+        </p>
+      </motion.div>
+
+      <motion.div 
+        className="grid grid-cols-1 md:grid-cols-3 gap-8"
+        variants={staggerContainer}
+        initial="initial"
+        whileInView="whileInView"
+        viewport={{ once: true }}
+      >
+        {team.map((member, idx) => (
+          <motion.div 
+            key={idx}
+            variants={fadeInUp}
+            className="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300"
+          >
+            <div className="aspect-4/3 overflow-hidden bg-gray-100">
+              <img 
+                src={member.image} 
+                alt={member.name} 
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="p-6">
+              <h3 className="text-xl font-bold text-[#1A1A1A]">{member.name}</h3>
+              <p className="text-[#8C6F3D] font-semibold text-sm mb-3">{member.role}</p>
+              <p className="text-sm text-gray-600 leading-relaxed">{member.desc}</p>
+            </div>
+          </motion.div>
+        ))}
+      </motion.div>
+    </section>
+  )
+}
+
+function CTASection() {
+  return (
+    <section className="py-16">
+      <motion.div 
+        className="relative overflow-hidden rounded-3xl bg-[#1A1A1A] p-8 md:p-16 text-center"
+        variants={fadeInUp}
+        initial="initial"
+        whileInView="whileInView"
+        viewport={{ once: true }}
+      >
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-2xl h-full bg-[#C5A059]/10 blur-[120px] rounded-full pointer-events-none" />
+        
+        <div className="relative z-10 max-w-2xl mx-auto space-y-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
+            Siap Melindungi Produk Anda?
+          </h2>
+          <p className="text-gray-300 text-lg leading-relaxed">
+            Bergabunglah dengan ratusan brand yang telah mempercayakan keamanan produk mereka kepada AuthenticGuards. Mulai verifikasi sekarang atau hubungi tim kami untuk kemitraan.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+            <Link 
+              to="/scan" 
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#C5A059] text-[#1A1A1A] px-8 py-4 rounded-xl font-bold text-lg hover:bg-[#E8D09E] transition-all duration-300 shadow-lg shadow-[#C5A059]/20 hover:-translate-y-0.5"
+            >
+              Coba Verifikasi Sekarang
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+            <Link 
+              to="/contact"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 text-white border border-white/20 px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/20 transition-all duration-300"
+            >
+              Hubungi Tim Sales
+            </Link>
+          </div>
+        </div>
+      </motion.div>
+    </section>
+  )
+}
+
+export default function AboutPage() {
+  return (
+    <div className="min-h-screen text-[#1A1A1A]">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 space-y-8 md:space-y-12">
+        <HeroSection />
+        <StatsSection />
+        <StorySection />
+        <OfficesSection />
+        <ValuesSection />
+        <TeamSection />
+        <CTASection />
+      </div>
+    </div>
+  )
+}
